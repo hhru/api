@@ -4131,6 +4131,8 @@ components:
             id: prolongate
             method: POST
             url: 'https://api.hh.ru/vacancies/123456789/prolongate'
+        available_periods:
+          - 30
         expires_at: '2015-11-19T17:10:48+0300'
         id: '123456789'
     VacanciesVacancyProlongateUnavailable:
@@ -4141,6 +4143,8 @@ components:
               name: 'Вакансия "Стандарт Плюс" не может быть обновлена, это происходит автоматически раз в три дня.'
             enabled: false
             id: prolongate
+        available_periods:
+          - 30
         expires_at: '2015-11-19T17:10:48+0300'
         id: '123456789'
     VacanciesVacancyStats:
@@ -17446,6 +17450,11 @@ components:
               - $ref: '#/components/schemas/VacanciesVacancyProlongateAvailableActions'
               - $ref: '#/components/schemas/VacanciesVacancyProlongateUnavailableActions'
           type: array
+        available_periods:
+          description: Доступные сроки публикации вакансии в днях (сколько дней вакансия будет опубликована). Выбранный срок передаётся в параметре `publication_period`
+          items:
+            type: integer
+          type: array
         expires_at:
           description: Дата окончания публикации вакансии
           type: string
@@ -17453,6 +17462,7 @@ components:
           description: Идентификатор вакансии
           type: string
       required:
+        - available_periods
         - id
         - expires_at
         - actions
@@ -20868,6 +20878,8 @@ tags:
     name: Webhook API
   - description: Методы для управления подписками на уведомления
     name: Управление подписками на Webhook
+  - description: Методы для работы с сервисом колл трекинг
+    name: Колл трекинг
   - description: |
       Получение информации о статистике рекламных кампаний в Clickme.
 
@@ -21056,6 +21068,7 @@ x-tagGroups:
       - Отклики/приглашения работодателя
       - Управление вакансиями
       - Сохраненные поиски резюме
+      - Колл трекинг
       - Поиск резюме
       - Просмотр резюме
       - Банк данных о зарплатах
@@ -23115,12 +23128,24 @@ paths:
           schema:
             type: string
         - name: education_level
+          deprecated: true
           in: query
           description: |
-            Уровень образования. Возможные значения перечислены в поле `education_level` в [справочнике полей](#tag/Obshie-spravochniki/operation/get-dictionaries). Если параметр не указан, поиск ведется без ограничений на уровень образования
+            Уровень образования. Возможные значения перечислены в поле `education_level` в [справочнике полей](#tag/Obshie-spravochniki/operation/get-dictionaries). Если параметр не указан, поиск ведется без ограничений на уровень образования.
+
+            Заменен на параметр `education_levels`. В настоящее время поддерживается для обратной совместимости
           required: false
           schema:
             type: string
+        - name: education_levels
+          in: query
+          description: |
+            Требуемый уровень образования соискателя. Возможные значения для `education_levels` приведены в [справочнике полей](#tag/Obshie-spravochniki/operation/get-dictionaries). Можно указать несколько значений: `education_levels=higher&education_levels=master`. Если параметр не указан, поиск ведется без ограничений на уровень образования
+          required: false
+          schema:
+            type: array
+            items:
+              type: string
         - name: employment_form
           in: query
           description: |
@@ -26322,6 +26347,12 @@ paths:
           required: true
           schema:
             type: string
+        - name: publication_period
+          in: query
+          description: Срок публикации в днях. Принимается только от мобильных приложений HH. Без параметра — 30 дней
+          required: false
+          schema:
+            type: integer
         - $ref: '#/components/parameters/Host'
         - $ref: '#/components/parameters/Locale'
         - $ref: '#/components/parameters/HHUserAgent'
@@ -26337,6 +26368,12 @@ paths:
                   $ref: '#/components/examples/VacanciesVacancyProlongateAvailable'
                 'Пример ответа, когда продление невозможно':
                   $ref: '#/components/examples/VacanciesVacancyProlongateUnavailable'
+        '400':
+          description: Ошибка в параметрах запроса
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorsCommonBadRequestErrors'
         '403':
           description: Текущий пользователь не является работодателем
           content:
@@ -26368,12 +26405,24 @@ paths:
           required: true
           schema:
             type: string
+        - name: publication_period
+          in: query
+          description: Срок публикации в днях. Принимается только от мобильных приложений HH. Без параметра — 30 дней
+          required: false
+          schema:
+            type: integer
         - $ref: '#/components/parameters/Host'
         - $ref: '#/components/parameters/Locale'
         - $ref: '#/components/parameters/HHUserAgent'
       responses:
         '204':
           $ref: '#/components/responses/SuccessNoContent'
+        '400':
+          description: Ошибка в параметрах запроса
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorsCommonBadRequestErrors'
         '403':
           description: Текущий пользователь не является работодателем или продление невозможно
           content:

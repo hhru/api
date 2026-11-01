@@ -1,6 +1,17 @@
 # Обновления API
 
 <details>
+<summary><strong>1.55.3 (2026-11-01)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `POST /saved_searches/resumes` | Нет | • добавлены параметры: education_levels <br>изменены параметры: education_level |
+| `GET /vacancies/{vacancy_id}/prolongate` | Нет | • добавлены параметры: publication_period<br>• добавлены ответы 400<br>• добавлены поля ответа: available_periods<br>• изменены обязательные поля ответа: добавлены available_periods |
+| `POST /vacancies/{vacancy_id}/prolongate` | Нет | • добавлены параметры: publication_period<br>• добавлены ответы 400 |
+
+</details>
+
+<details>
 <summary><strong>1.55.2 (2026-10-25)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |
