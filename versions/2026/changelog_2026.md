@@ -1,6 +1,15 @@
 # Обновления API
 
 <details>
+<summary><strong>1.55.4 (2026-11-08)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /calls/link` | Нет | • обновлено описание метода<br>• изменены поля ответа: link_id |
+
+</details>
+
+<details>
 <summary><strong>1.55.3 (2026-11-01)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |
