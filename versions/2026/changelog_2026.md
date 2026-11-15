@@ -1,6 +1,20 @@
 # Обновления API
 
 <details>
+<summary><strong>1.55.5 (2026-11-15)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /negotiations/response` | Нет | • изменены поля ответа: items |
+| `GET /negotiations/{id}` | Нет | • изменены поля ответа: resume<br>• изменены поля ответа: contact_view_status |
+| `GET /resumes` | Нет | • изменены поля ответа: items<br>• изменены поля ответа: contact_view_status |
+| `GET /resumes/{resume_id}` | Нет | • изменены ответы 200<br>• изменены поля ответа: contact, contact_view_status<br>• добавлены поля ответа: masked_value |
+| `GET /resumes/{resume_id}/phone` | Нет | • обновлено описание метода<br>• изменены поля ответа: errors<br>• изменены поля ответа: value |
+| `GET /vacancies/{vacancy_id}/visitors` | Нет | • изменены поля ответа: items |
+
+</details>
+
+<details>
 <summary><strong>1.55.4 (2026-11-08)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

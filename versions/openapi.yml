@@ -2556,6 +2556,225 @@ components:
           - id: '113'
             name: Россия
             url: 'https://api.hh.ru/areas/113'
+    ResumeResumeViewEmployerIpc:
+      value:
+        actions:
+          download:
+            pdf:
+              url: 'https://api.hh.ru/resumes/09866c49/download/file-name.pdf?type=pdf'
+            rtf:
+              url: 'https://api.hh.ru/resumes/09866c49/download/file-name.rtf?type=rtf'
+        age: 29
+        alternate_url: 'https://hh.ru/resume/09866c49'
+        area:
+          id: '1'
+          name: Москва
+          url: 'https://api.hh.ru/areas/1'
+        birth_date: '1993-06-28'
+        business_trip_readiness:
+          id: sometimes
+          name: готов к редким командировкам
+        can_view_full_info: true
+        certificate: []
+        citizenship:
+          - id: '113'
+            name: Россия
+            url: 'https://api.hh.ru/areas/113'
+        complaint_status:
+          applicant_topics_are_hidden: false
+        contact:
+          - comment: null
+            contact_value: null
+            kind: phone
+            masked_value:
+              city: '495'
+              country: '7'
+              formatted: +7 495 XXX-73-67
+              number: XXX7367
+            need_verification: true
+            preferred: false
+            type:
+              id: cell
+              name: Мобильный телефон
+            verified: false
+          - contact_value: null
+            kind: email
+            masked_value: my***@***.com
+            preferred: false
+            type:
+              id: email
+              name: Эл. почта
+          - contact_value: set.ki/ZXxs123
+            kind: primary
+            links:
+              android: set.ki/ZXxs123
+              ios: set.ki/ZXxs123
+              web: set.ki/ZXxs123
+            preferred: false
+            type:
+              id: setka
+              name: setka
+        contact_view_status: IPC
+        contacts_open_until_date: '2025-04-01'
+        created_at: '2023-05-25T14:22:06+0300'
+        download:
+          pdf:
+            url: 'https://api.hh.ru/resumes/09866c49/download/file-name.pdf?type=pdf'
+          rtf:
+            url: 'https://api.hh.ru/resumes/09866c49/download/file-name.rtf?type=rtf'
+        download_as_employer:
+          pdf:
+            url: 'https://api.hh.ru/resumes/09866c49/download/file-name.pdf?type=pdf&preview_as_employer=true'
+          rtf:
+            url: 'https://api.hh.ru/resumes/09866c49/download/file-name.rtf?type=rtf&preview_as_employer=true'
+        driver_license_types:
+          - id: A
+        education:
+          additional: []
+          attestation: []
+          elementary: []
+          level:
+            id: master
+            name: Магистр
+          primary:
+            - id: '1'
+              name: testUniversity
+              name_id: null
+              organization: testFaculty
+              organization_id: null
+              result: testSpeciality
+              result_id: null
+              year: 1988
+        employment:
+          id: part
+          name: Частичная занятость
+        employments:
+          - id: part
+            name: Частичная занятость
+        experience:
+          - area:
+              id: '1'
+              name: Москва
+              url: 'https://api.hh.ru/areas/1'
+            company: Компания
+            company_id: null
+            company_url: 'http://url.ru'
+            description: Руководил отделом
+            employer: null
+            end: '2012-02-06'
+            id: '1'
+            industries: []
+            industry:
+              id: '1'
+              name: Банки/кредиты/инвестиции/лизинг
+            position: Директор
+            start: '2011-01-02'
+        experience_group_by_company:
+          - duration: 164
+            experience_ids:
+              - '1'
+          - duration: 64
+            experience_ids:
+              - '2'
+        favorited: false
+        first_name: Иван
+        gender:
+          id: male
+          name: Мужской
+        has_medical_book: true
+        has_self_employment: false
+        has_vehicle: true
+        hidden_fields: []
+        id: 09866c49
+        language:
+          - id: chv
+            level:
+              id: a1
+              name: A1 — Начальный
+            name: Чувашский
+        last_name: Иванов
+        metro:
+          id: '6.8'
+          lat: 55.807794
+          line:
+            hex_color: F07E24
+            id: '6'
+            name: Калужско-Рижская
+          lng: 37.638699
+          name: Алексеевская
+          order: 5
+        middle_name: null
+        negotiations_history:
+          url: 'https://api.hh.ru/resumes/09866c49/negotiations_history'
+        owner:
+          comments:
+            counters:
+              total: 0
+            url: 'https://api.hh.ru/applicant_comments/54765267'
+          id: '54765267'
+        paid_services: []
+        photo:
+          '40': 'https://hhcdn.ru/photo/00970.png'
+          '100': 'https://hhcdn.ru/photo/00971.png'
+          '500': 'https://hhcdn.ru/photo/00972.png'
+          medium: 'https://hhcdn.ru/photo/00972.png'
+          small: 'https://hhcdn.ru/photo/00971.png'
+        platform:
+          id: headhunter
+        portfolio:
+          - description: Portfolio description
+            medium: 'https://hhcdn.ru/photo/00976.png'
+            small: 'https://hhcdn.ru/photo/00975.png'
+        professional_roles:
+          - id: '124'
+            name: Тестировщик
+        real_id: '1234'
+        recommendation:
+          - contact: ''
+            name: Ivan
+            organization: HH
+            position: CEO
+        relocation:
+          area:
+            - id: '98'
+              name: Ульяновск
+              url: 'https://api.hh.ru/areas/98'
+          district: []
+          type:
+            id: relocation_possible
+            name: готов к переезду
+        resume_locale:
+          id: RU
+          name: Русский
+        salary:
+          amount: 10000
+          currency: USD
+        schedule:
+          id: flexible
+          name: Гибкий график
+        schedules:
+          - id: flexible
+            name: Гибкий график
+        site:
+          - type:
+              id: skype
+              name: Skype
+            url: '123321123'
+        skill_set:
+          - Графика
+          - Дизайн
+        skills: Руководство большой командой
+        title: API Test Resume
+        total_experience:
+          months: 14
+        travel_time:
+          id: less_than_hour
+          name: Не более часа
+        updated_at: '2023-05-25T14:22:06+0300'
+        work_ticket:
+          - id: '113'
+            name: Россия
+            url: 'https://api.hh.ru/areas/113'
     ResumesResumeNegotiationsHistory:
       value:
         vacancies:
@@ -9219,7 +9438,7 @@ components:
         value:
           description: |
             Причина ошибки:
-            * `cant_view_contacts` — у работодателя нет доступа к контактам резюме без списания или в рамках IPC
+            * `cant_view_contacts` — у работодателя нет доступа к контактам резюме без списания или по тарифной линейке «Связь через hh.ru»
             * `phone_not_available` — в резюме нет телефона или соискатель его скрыл
             * `virtual_phone_unavailable` — для телефона соискателя нельзя выдать виртуальный номер
           enum:
@@ -11383,7 +11602,7 @@ components:
             Статус доступа к каналам связи по резюме.
 
             * `FULL` - доступны все контакты соискателя.
-            * `IPC` - общение доступно только внутри платформы, внешние контакты скрыты.
+            * `IPC` - доступ по тарифной линейке «Связь через hh.ru»: общение доступно только внутри платформы, внешние контакты скрыты.
             * `NONE` - каналы связи недоступны
           enum:
             - FULL
@@ -13081,7 +13300,7 @@ components:
             Статус доступа к каналам связи по резюме.
 
             * `FULL` — доступны все контакты соискателя.
-            * `IPC` — общение доступно только внутри платформы, внешние контакты скрыты.
+            * `IPC` — доступ по тарифной линейке «Связь через hh.ru»: общение доступно только внутри платформы, внешние контакты скрыты.
             * `NONE` — каналы связи недоступны
           enum:
             - FULL
@@ -13753,6 +13972,15 @@ components:
           description: Ссылки для открытия методов коммуникации по платформам
           nullable: true
           type: object
+        masked_value:
+          anyOf:
+            - $ref: '#/components/schemas/_IncludesContactMaskedEmailValue'
+            - $ref: '#/components/schemas/_IncludesContactMaskedPhoneValue'
+          description: |
+            Маскированное значение контакта. Возвращается только работодателю для резюме с `contact_view_status` равным `IPC` (доступ по тарифной линейке «Связь через hh.ru»):
+            у таких записей `contact_value` равен `null`, а `value` не возвращается. Позволяет сопоставить кандидата с уже известным контактом, 
+            но не является контактом для связи. Если соискатель скрыл контакт в резюме, поле равно `null`
+          readOnly: true
         need_verification:
           description: Требуется ли подтверждение телефона
           nullable: true
@@ -13783,6 +14011,43 @@ components:
       nullable: true
       title: Электронная почта
       type: string
+    _IncludesContactMaskedEmailValue:
+      description: |-
+        Электронная почта соискателя с частично скрытой локальной частью: открытыми остаются несколько первых символов, остальное заменено на `***`.
+        Домен открыт только у публичных почтовых сервисов, например `iv***@gmail.com`; у остальных доменов открыта только зона, например `iv***@***.ru`.
+        Число открытых символов может меняться, поэтому сравнивать адреса нужно по открытым символам
+      nullable: true
+      title: Маскированная электронная почта
+      type: string
+    _IncludesContactMaskedPhoneValue:
+      description: |
+        Телефон соискателя с частично скрытыми цифрами. Открытыми остаются код страны, код города и несколько последних цифр номера,
+        остальные цифры заменены на `X`. Число открытых цифр может меняться, поэтому сравнивать номера нужно по открытым цифрам, а не по позициям
+      nullable: true
+      properties:
+        city:
+          description: Код города
+          nullable: false
+          type: string
+        country:
+          description: Код страны
+          nullable: false
+          type: string
+        formatted:
+          description: 'Отформатированный маскированный номер, например `+7 914 XXX-62-91`'
+          nullable: false
+          type: string
+        number:
+          description: 'Номер телефона с маскированными цифрами, например `XXX6291`'
+          nullable: false
+          type: string
+      required:
+        - country
+        - city
+        - number
+        - formatted
+      title: Маскированный телефон
+      type: object
     _IncludesContactPhoneValue:
       nullable: true
       properties:
@@ -23386,6 +23651,8 @@ paths:
               examples:
                 Пример ответа для работодателя:
                   $ref: '#/components/examples/ResumeResumeViewEmployer'
+                Пример ответа для работодателя с доступом по тарифной линейке «Связь через hh.ru»:
+                  $ref: '#/components/examples/ResumeResumeViewEmployerIpc'
             text/html:
               schema:
                 type: string
@@ -23419,7 +23686,7 @@ paths:
         Возвращает номер, по которому внешняя система работодателя звонит соискателю. Метод нужно вызывать непосредственно перед набором номера. Услуги при вызове не списываются
 
         * Если контакты резюме доступны работодателю без списания, возвращается реальный номер соискателя: `virtual_phone_state` равен `NONE`, поле `expires_at` отсутствует
-        * Если доступ к резюме получен в рамках IPC, возвращается виртуальный номер: `virtual_phone_state` равен `CREATED`. Звонок нужно начать до `expires_at`, уже начатый разговор после этого момента не прерывается
+        * Если доступ к резюме получен по тарифной линейке «Связь через hh.ru», возвращается виртуальный номер: `virtual_phone_state` равен `CREATED`. Звонок нужно начать до `expires_at`, уже начатый разговор после этого момента не прерывается
         * В остальных случаях возвращается ошибка, реальный номер не возвращается
 
         Пока виртуальный номер действует, повторный запрос по тому же резюме от того же работодателя возвращает тот же номер и то же значение `expires_at`: срок не продлевается. После `expires_at` запрос выдаёт новый номер, он может отличаться от предыдущего
