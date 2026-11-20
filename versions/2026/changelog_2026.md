@@ -1,6 +1,22 @@
 # Обновления API
 
 <details>
+<summary><strong>1.56.0 (2026-11-20)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /employers/{employer_id}/vacancies/active` | Да ⚠️ | • обновлены теги метода<br>• изменены поля ответа: items<br>• изменены обязательные поля ответа: удалены salary |
+| `GET /employers/{employer_id}/vacancies/archived` | Да ⚠️ | • обновлены теги метода<br>• изменены поля ответа: items<br>• изменены обязательные поля ответа: удалены salary |
+| `GET /employers/{employer_id}/vacancies/hidden` | Да ⚠️ | • обновлены теги метода<br>• изменены поля ответа: items<br>• изменены обязательные поля ответа: удалены salary |
+| `GET /negotiations/{id}` | Да ⚠️ | • изменены поля ответа: vacancy<br>• изменены обязательные поля ответа: удалены salary |
+| `DELETE /token` | Нет | • обновлено описание метода |
+| `GET /vacancies` | Да ⚠️ | • обновлены теги метода<br>• изменены поля ответа: items<br>• изменены обязательные поля ответа: удалены salary |
+| `GET /vacancies/{vacancy_id}/related_vacancies` | Да ⚠️ | • изменены поля ответа: items<br>• изменены обязательные поля ответа: удалены salary |
+| `GET /vacancies/{vacancy_id}/similar_vacancies` | Да ⚠️ | • изменены поля ответа: items<br>• изменены обязательные поля ответа: удалены salary |
+
+</details>
+
+<details>
 <summary><strong>1.55.5 (2026-11-15)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

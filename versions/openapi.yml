@@ -12697,7 +12697,6 @@ components:
         - department
         - response_letter_required
         - area
-        - salary
         - salary_range
         - type
         - published_at
@@ -15205,7 +15204,6 @@ components:
         - department
         - response_letter_required
         - area
-        - salary
         - salary_range
         - published_at
         - archived
@@ -15818,7 +15816,6 @@ components:
         - has_test
         - response_letter_required
         - area
-        - salary
         - salary_range
         - type
         - published_at
@@ -20877,6 +20874,7 @@ info:
     API поддерживает следующие уровни авторизации:
       - [авторизация приложения](#tag/Avtorizaciya-prilozheniya)
       - [авторизация пользователя](#section/Avtorizaciya/Avtorizaciya-polzovatelya)
+      - [авторизация на уровне работодателя](#tag/Avtorizaciya-na-urovne-rabotodatelya)
 
     * [Авторизация пользователя](#section/Avtorizaciya/Avtorizaciya-polzovatelya)
       * [Правила формирования специального redirect_uri](#section/Avtorizaciya/Pravila-formirovaniya-specialnogo-redirect_uri)
@@ -20888,6 +20886,7 @@ info:
     * [Запрос авторизации под другим пользователем](#section/Avtorizaciya/Zapros-avtorizacii-pod-drugim-polzovatelem)
     * [Авторизация под разными рабочими аккаунтами](#section/Avtorizaciya/Avtorizaciya-pod-raznymi-rabochimi-akkauntami)
     * [Авторизация приложения](#tag/Avtorizaciya-prilozheniya)
+    * [Авторизация на уровне работодателя](#tag/Avtorizaciya-na-urovne-rabotodatelya)
 
 
     ## Авторизация пользователя
@@ -21138,6 +21137,46 @@ tags:
       Для восстановления вакансии необходимо использовать метод публикации и руководствоваться правилом использования параметра previous_id, описанным в [методе](#previous_id)
     name: Управление вакансиями
   - description: |
+      Авторизация на уровне работодателя.
+
+      Токен действует от имени компании. Получить его можно только с правами Главного Контактного Лица.
+
+      Для пары работодатель — API-приложение может быть только один активный токен.
+
+      ### Получение authorization_code
+
+      В начале приложению необходимо направить пользователя (открыть страницу) по адресу:
+
+      ```
+      https://hh.ru/oauth/authorize/employer?
+      response_type=code&
+      client_id={client_id}&
+      state={state}&
+      redirect_uri={redirect_uri}
+      ```
+
+      Параметры те же, что и при [обычной авторизации пользователя](#section/Avtorizaciya/Avtorizaciya-polzovatelya)
+      (`response_type`, `client_id`, `state`, `redirect_uri`, при необходимости PKCE),
+      отличается только URL: `/oauth/authorize/employer` вместо `/oauth/authorize`.
+
+      Полученный `authorization_code` необходимо обменять на токен стандартным запросом
+      [`POST /token`](#tag/Avtorizaciya-rabotodatelya/operation/authorize)
+      (см. [получение access и refresh токенов](#section/Avtorizaciya/Poluchenie-access-i-refresh-tokenov)).
+
+      ### Доступные методы
+
+      * Банк данных зарплатной статистики (БДЗП) и её справочники
+      * GET /vacancies (поиск по базе вакансий)
+      * GET /me
+      * инфраструктура токена: получение/обновление access-токена и DELETE /oauth/token
+    name: Авторизация на уровне работодателя
+  - description: Методы для получения информации об интеграции работодателя
+    name: Информация об интеграции работодателя
+  - description: 'Методы Банка данных зарплатной статистики, доступные с авторизацией на уровне работодателя'
+    name: Банк данных зарплатной статистики
+  - description: 'Метод поиска по вакансиям, доступный с авторизацией на уровне работодателя'
+    name: Поиск по вакансиям
+  - description: |
       Методы для управления подписками на уведомления.
       Описание полей колбэков находится в разделе [Callbacks](#callbacks)
     name: Webhook API
@@ -21365,7 +21404,11 @@ x-tagGroups:
       - Работодатель
       - Справочники Банка данных заработных плат
   - name: Интеграция работодателя
-    tags: []
+    tags:
+      - Авторизация на уровне работодателя
+      - Информация об интеграции работодателя
+      - Банк данных зарплатной статистики
+      - Поиск по вакансиям
 paths:
   '/employers/{employer_id}/managers/{manager_id}/limits/resume':
     x-name: '/employers/{employer_id}/managers/{manager_id}/limits/resume'
@@ -21569,6 +21612,9 @@ paths:
         После инвалидации токен нельзя будет запросить с помощью refresh-токена - для работы необходимо будет заново авторизоваться в API 
         Таким образом нельзя инвалидировать токен приложения <a name="invalidate_token"></a>.
         В случае компрометации токена необходимо инвалидировать скомпрометированный токен и запросить токен заново!
+
+        Метод доступен в том числе с [авторизацией на уровне работодателя](#tag/Avtorizaciya-na-urovne-rabotodatelya).
+        При такой авторизации доступны только методы, перечисленные в описании этого раздела
       responses:
         '204':
           $ref: '#/components/responses/SuccessNoContent'
@@ -21588,7 +21634,6 @@ paths:
       operationId: get-employer-manager-types
       tags:
         - Менеджеры работодателя
-        - Менеджеры работодателя на уровне работодателя
       summary: Справочник типов и прав менеджера
       parameters:
         - name: employer_id
@@ -21628,7 +21673,6 @@ paths:
       operationId: get-employer-managers
       tags:
         - Менеджеры работодателя
-        - Менеджеры работодателя на уровне работодателя
       summary: Список менеджеров работодателя
       parameters:
         - name: employer_id
@@ -21741,7 +21785,6 @@ paths:
       operationId: get-employer-addresses
       tags:
         - Адреса работодателя
-        - Адреса работодателя на уровне работодателя
       summary: Список адресов работодателя
       description: 'Возвращает список адресов работодателя. Для компаний с большим количеством адресов, возможна ситуация, когда между созданием адреса и его чтением будет задержка. То есть, только что созданный адрес не будет содержаться в теле ответа'
       parameters:
@@ -21821,7 +21864,6 @@ paths:
       operationId: get-address
       tags:
         - Адреса работодателя
-        - Адреса работодателя на уровне работодателя
       summary: Получение адреса
       parameters:
         - name: employer_id
@@ -21977,7 +22019,6 @@ paths:
       operationId: get-employer-manager
       tags:
         - Менеджеры работодателя
-        - Менеджеры работодателя на уровне работодателя
       summary: Получение информации о менеджере
       parameters:
         - name: employer_id
@@ -22336,7 +22377,6 @@ paths:
       operationId: get-vacancy-branded-templates-list
       tags:
         - Информация о работодателе
-        - Информация о работодателе на уровне работодателя
       summary: Список доступных бренд шаблонов вакансий работодателя
       description: |
         Внимание! Значения в справочниках могут поменяться в любой момент. Не нужно завязываться на них.
@@ -22428,7 +22468,6 @@ paths:
       operationId: get-employer-departments
       tags:
         - Информация о работодателе
-        - Информация о работодателе на уровне работодателя
       summary: Справочник департаментов работодателя
       description: |
         Возвращает список департаментов работодателя.
@@ -22789,7 +22828,6 @@ paths:
       operationId: get-mail-templates
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Список доступных шаблонов ответов соискателю
       description: |
         Возвращает список возможных значений шаблонов ответов для [переписки](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-negotiation-messages)
@@ -22831,7 +22869,6 @@ paths:
       operationId: put-mail-templates-item
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Изменение шаблона ответа соискателю
       description: |
         Изменение шаблона ответа для [переписки](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-negotiation-messages)
@@ -23214,7 +23251,6 @@ paths:
       operationId: get-resume-negotiations-history
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: История откликов/приглашений по резюме
       description: |
         Возвращает последние действия с указанным резюме, ограниченные 30-ю вакансиями данного работодателя, и 10-ю изменениями состояний откликов/приглашений по каждой из этих вакансий.
@@ -23598,7 +23634,6 @@ paths:
         - Просмотр резюме
         - Резюме. Просмотр информации
         - Информация о резюме
-        - Просмотр резюме на уровне работодателя
       summary: Просмотр резюме
       description: |
         Возвращает информацию об указанном резюме.
@@ -23733,7 +23768,6 @@ paths:
       operationId: search-for-resumes
       tags:
         - Поиск резюме
-        - Поиск резюме на уровне работодателя
       summary: Поиск резюме
       description: |
         Возвращает результаты поиска резюме.
@@ -24303,7 +24337,6 @@ paths:
       operationId: update-applicant-comment
       tags:
         - Комментарии к соискателю
-        - Комментарии к соискателю на уровне работодателя
       summary: Обновление комментария
       description: |
         Метод требует наличия [платного доступа для работодателя](#tag/Uslugi-rabotodatelya/operation/get-payable-api-method-access).
@@ -24363,7 +24396,6 @@ paths:
       operationId: delete-applicant-comment
       tags:
         - Комментарии к соискателю
-        - Комментарии к соискателю на уровне работодателя
       summary: Удаление комментария
       description: |
         Метод требует наличия [платного доступа для работодателя](#tag/Uslugi-rabotodatelya/operation/get-payable-api-method-access).
@@ -24406,7 +24438,6 @@ paths:
       operationId: get-applicant-comments-list
       tags:
         - Комментарии к соискателю
-        - Комментарии к соискателю на уровне работодателя
       summary: Получение списка комментариев
       description: |
         Метод требует наличия [платного доступа для работодателя](#tag/Uslugi-rabotodatelya/operation/get-payable-api-method-access).
@@ -24463,7 +24494,6 @@ paths:
       operationId: add-applicant-comment
       tags:
         - Комментарии к соискателю
-        - Комментарии к соискателю на уровне работодателя
       summary: Добавление комментария
       description: 'Метод требует наличия [платного доступа для работодателя](#tag/Uslugi-rabotodatelya/operation/get-payable-api-method-access)'
       parameters:
@@ -24650,7 +24680,6 @@ paths:
       tags:
         - Переписка (отклики/приглашения) для соискателя
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Просмотр списка сообщений в отклике/приглашении
       description: |
         Запрос возвращает список всех сообщений выбранного отклика/приглашения. Работодатель может посмотреть список по URL, указанному в поле `messages` [списка откликов/приглашений](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-negotiations) или в [отдельном отклике](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-negotiation-item).
@@ -24709,7 +24738,6 @@ paths:
       operationId: get-collection-negotiations-list
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Список откликов/приглашений коллекции
       description: |
         Возвращает список откликов/приглашений для заданной коллекции. URL для запроса необходимо брать из поля `collections[].url` [списка коллекций](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-negotiations).
@@ -24946,7 +24974,6 @@ paths:
       operationId: post-negotiations-topics-read
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Отметить отклики прочитанными
       requestBody:
         content:
@@ -24991,7 +25018,6 @@ paths:
       operationId: get-negotiations-statistics-manager
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Статистика откликов для менеджера
       description: |
         Запрос выводит статистику по работе с откликами для вакансий менеджера за период (30 дней). Статистика менеджера доступна самому менеджеру, а также менеджерам с [типом](#tag/Menedzhery-rabotodatelya/operation/get-employer-manager-types) `main_contact_person`.
@@ -25042,7 +25068,6 @@ paths:
       operationId: get-negotiation-test-results
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: 'Получить результаты тестов, прикрепленных к вакансии'
       description: Запрос возвращает информацию о пройденных тестах откликнувшегося соискателя
       parameters:
@@ -25083,7 +25108,6 @@ paths:
       operationId: change-negotiation-action
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Действия по отклику/приглашению коллекции
       description: |
         Запрос изменяет состояние работодательского (`employer_state`) или соискательского (`state`) состояния отклика/приглашения.
@@ -25161,7 +25185,6 @@ paths:
       tags:
         - Переписка (отклики/приглашения) для соискателя
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Список откликов/приглашений
       description: |
         Возвращает список коллекций откликов/приглашений по [вакансии](#tag/Upravlenie-vakansiyami/operation/get-active-vacancy-list) работодателя.
@@ -25272,7 +25295,6 @@ paths:
       operationId: get-negotiations-statistics-employer
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Статистика откликов для компании
       description: |
         Запрос выводит статистику по работе с откликами для вакансий компании за период (30 дней).
@@ -25317,7 +25339,6 @@ paths:
       operationId: invite-applicant-to-vacancy
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Пригласить соискателя на вакансию
       description: |
         Запрос формирует приглашение на вакансию для соискателя по инициативе работодателя.
@@ -25514,7 +25535,6 @@ paths:
       operationId: put-negotiations-collection-to-next-state
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Действия по откликам/приглашениям
       description: |
         Работодатель может изменять состояние (state) отклика для соискателя, чтобы повысить качество обратной связи и упростить работу со статистикой откликов.
@@ -26560,7 +26580,6 @@ paths:
       operationId: get-tests-dictionary
       tags:
         - Информация о работодателе
-        - Информация о работодателе на уровне работодателя
       summary: Справочник тестов работодателя
       description: Возвращает список сохраненных тестов работодателя
       parameters:
@@ -26601,7 +26620,6 @@ paths:
       operationId: get-prolongation-vacancy-info
       tags:
         - Управление вакансиями
-        - Управление вакансиями на уровне работодателя
       summary: Информация о возможности продления вакансии
       description: |
         Условия продления:
@@ -26657,7 +26675,6 @@ paths:
       operationId: vacancy-prolongation
       tags:
         - Управление вакансиями
-        - Управление вакансиями на уровне работодателя
       summary: Продление вакансии
       description: |
         Продлевает срок размещения указанной вакансии.
@@ -26713,7 +26730,6 @@ paths:
       operationId: get-hidden-vacancies
       tags:
         - Управление вакансиями
-        - Управление вакансиями на уровне работодателя
       summary: Список удаленных вакансий
       parameters:
         - name: employer_id
@@ -26789,7 +26805,6 @@ paths:
       operationId: get-pref-negotiations-order
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Просмотр предпочитаемой сортировки откликов
       parameters:
         - name: id
@@ -26821,7 +26836,6 @@ paths:
       operationId: put-pref-negotiations-order
       tags:
         - Отклики/приглашения работодателя
-        - Отклики/приглашения работодателя на уровне работодателя
       summary: Изменение предпочитаемой сортировки откликов
       parameters:
         - name: id
@@ -26907,7 +26921,6 @@ paths:
       operationId: publish-vacancy
       tags:
         - Управление вакансиями
-        - Управление вакансиями на уровне работодателя
       summary: Публикация вакансии
       description: |
         Создает новую вакансию с полями, передаваемыми в теле запроса. 
@@ -26980,6 +26993,7 @@ paths:
       tags:
         - Поиск вакансий
         - Поиск вакансий для соискателя
+        - Поиск по вакансиям
       summary: Поиск по вакансиям
       description: |
         Возвращает список вакансий, размещенных в сервисе. Список вакансий фильтруется согласно переданным параметрам запроса.
@@ -27793,7 +27807,6 @@ paths:
       operationId: get-active-vacancy-list
       tags:
         - Управление вакансиями
-        - Управление вакансиями на уровне работодателя
       summary: Просмотр списка опубликованных вакансий
       description: |
         Возвращает список опубликованных вакансий.
@@ -28093,7 +28106,6 @@ paths:
       operationId: get-archived-vacancies
       tags:
         - Управление вакансиями
-        - Управление вакансиями на уровне работодателя
       summary: Список архивных вакансий
       parameters:
         - name: employer_id
@@ -28171,7 +28183,6 @@ paths:
       operationId: add-vacancy-to-archive
       tags:
         - Управление вакансиями
-        - Управление вакансиями на уровне работодателя
       summary: Архивация вакансии
       description: Переносит вакансию в архив
       parameters:
@@ -28259,7 +28270,6 @@ paths:
       operationId: edit-vacancy
       tags:
         - Управление вакансиями
-        - Управление вакансиями на уровне работодателя
       summary: Редактирование вакансий
       description: |
         Изменяет поля вакансии, передаваемые в теле запроса.
