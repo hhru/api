@@ -1,6 +1,16 @@
 # Обновления API
 
 <details>
+<summary><strong>1.56.1 (2026-11-22)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /common/chats/{chat_id}/messages` | Нет | • изменены поля ответа: messages |
+| `POST /common/chats/{chat_id}/messages` | Нет | • изменены ответы 400<br>• добавлены поля тела запроса: reply_to_message_id |
+
+</details>
+
+<details>
 <summary><strong>1.56.0 (2026-11-20)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

@@ -6185,6 +6185,14 @@ components:
           description: 'Признак, указывающий, что сообщение создано автоматически (например, с помощью AI)'
           nullable: true
           type: boolean
+        reply_to_message_id:
+          description: |
+            Идентификатор сообщения, на которое отправляется ответ.
+
+            Без этого параметра сообщение отправляется как обычное
+          minLength: 1
+          nullable: true
+          type: string
         text:
           description: Текст сообщения
           maxLength: 20000
@@ -6281,6 +6289,9 @@ components:
         can_edit:
           description: Можно ли отредактировать сообщение
           type: boolean
+        can_reply:
+          description: Можно ли ответить на сообщение
+          type: boolean
         creation_time:
           description: |
             Время создания сообщения 
@@ -6345,6 +6356,14 @@ components:
               nullable: true
               type: string
           type: object
+        reply_to:
+          description: |
+            Цитата сообщения, на которое отвечает текущее сообщение.
+
+            Отсутствует, если сообщение не является ответом
+          oneOf:
+            - $ref: '#/components/schemas/_IncludesNullableObject'
+            - $ref: '#/components/schemas/ChatsCommonMessageReplyTo'
         sender_display_info:
           $ref: '#/components/schemas/ChatsCommonSenderDisplayInfo'
         sender_participant_id:
@@ -6370,12 +6389,93 @@ components:
         - creation_time
         - last_change_time
         - can_edit
+        - can_reply
         - sender_participant_id
         - sender_display_info
         - type
         - payload
         - viewed_by_opponent
       title: Информация о сообщении
+      type: object
+    ChatsCommonMessageReplyTo:
+      properties:
+        has_attachment:
+          description: К родительскому сообщению приложен файл
+          type: boolean
+        message_id:
+          description: Идентификатор родительского сообщения
+          type: string
+        payload:
+          description: |
+            Полезная нагрузка родительского сообщения.
+
+            Отсутствует, если у родительского сообщения нет ни текста, ни сведений о файлах
+          properties:
+            attachments:
+              description: |
+                Файлы, приложенные к родительскому сообщению. Та же форма, что и у `payload.attachments` самого сообщения.
+
+                Отсутствуют, если у родительского сообщения нет файлов или сведения о них не получены
+              items:
+                properties:
+                  content_type:
+                    description: Тип содержимого файла
+                    type: string
+                  preview:
+                    nullable: true
+                    properties:
+                      url:
+                        description: Url превью изображения
+                        type: string
+                    type: object
+                  title:
+                    description: Название файла
+                    type: string
+                  url:
+                    description: Url приложенного файла
+                    type: string
+                required:
+                  - url
+                  - title
+                  - content_type
+                  - preview
+                type: object
+              type: array
+            text:
+              description: |
+                Текст родительского сообщения.
+
+                Отсутствует, если у родительского сообщения нет текста
+              type: string
+          type: object
+        sender_display_info:
+          description: |
+            Отображаемая информация об авторе родительского сообщения.
+
+            Отсутствует, если автор родительского сообщения не определён
+          properties:
+            name:
+              description: Имя автора родительского сообщения
+              type: string
+          required:
+            - name
+          type: object
+        sender_participant_id:
+          description: |
+            Идентификатор автора родительского сообщения. Того же вида, что `sender_participant_id` самого сообщения.
+
+            Отсутствует, если автор родительского сообщения не определён
+          type: string
+        unavailable:
+          description: |
+            Родительское сообщение недоступно: удалено, скрыто или ограничено по видимости.
+
+            В этом случае не отдаются ни автор, ни полезная нагрузка родительского сообщения
+          type: boolean
+      required:
+        - message_id
+        - unavailable
+      title: Цитата родительского сообщения
       type: object
     ChatsCommonParticipantShort:
       properties:
@@ -28859,7 +28959,12 @@ paths:
                 Пример ответа:
                   $ref: '#/components/examples/Id'
         '400':
-          description: Ошибки в аргументах
+          description: |
+            Ошибки в аргументах. Расшифровка ошибок параметра `reply_to_message_id`
+            (`type` = `bad_argument`, `value` = `reply_to_message_id`), значение `reason`:
+
+            * `bad_reply_to_message_id_value` — некорректный идентификатор сообщения;
+            * `reply_to_message_unavailable` — сообщение, на которое отправляется ответ, не найдено или недоступно
           content:
             application/json:
               schema:
