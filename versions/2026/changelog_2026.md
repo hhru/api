@@ -1,6 +1,15 @@
 # Обновления API
 
 <details>
+<summary><strong>1.57.0 (2026-11-24)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `POST /vacancies/drafts/{draft_id}/publish` | Да ⚠️ | • изменены ответы 403<br>• изменены поля ответа: errors<br>• изменены обязательные поля ответа: добавлены errors, request_id<br>• добавлены поля ответа: description, found, items<br>• удалены поля ответа: allowed_accounts, captcha_url, fallback_url<br>• изменены поля ответа: type, value<br>• изменён заголовок схемы ответа |
+
+</details>
+
+<details>
 <summary><strong>1.56.1 (2026-11-22)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

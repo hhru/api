@@ -748,6 +748,10 @@ components:
             name: 'Скрыть резюме, просмотренные всей компанией'
           - id: only_in_responses
             name: "Показать только из\_откликов и\_приглашений"
+          - id: only_with_medical_book
+            name: Медкнижка
+          - id: only_with_self_employment
+            name: Самозанятость
         resume_search_logic:
           - id: all
             name: Все слова встречаются
@@ -23329,11 +23333,11 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorsVacancyErrors'
         '403':
-          description: Запрос выполнен не с авторизацией работодателя
+          description: Ошибка авторизации или недостаточно купленных услуг для публикации вакансии
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorsCommonBadAuthorizationErrors'
+                $ref: '#/components/schemas/ErrorsVacancyAddEditBadAuthForbiddenErrors'
         '404':
           description: Черновик не найден
           content:
