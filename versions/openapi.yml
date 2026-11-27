@@ -15994,6 +15994,9 @@ components:
       title: Контактная информация
       type: object
     VacancyPhoneItem:
+      description: |
+        Поля можно передать вместе.
+        Если в объекте есть ключ `formatted`, сохраняется номер из его цифр. `country`, `city` и `number` в этом запросе не читаются. Если ключа `formatted` нет, номер собирается склейкой `country`, `city` и `number`, и из результата остаются цифры
       properties:
         city:
           description: Код города
@@ -16006,7 +16009,7 @@ components:
           description: Код страны
           type: string
         formatted:
-          description: Телефонный номер
+          description: 'Телефонный номер. Если поле передано, при сохранении используется оно'
           type: string
         number:
           description: Телефон
@@ -18301,11 +18304,11 @@ components:
             - $ref: '#/components/schemas/_IncludesNullableObject'
         inclusiveness_types:
           description: |
-            Категории особенностей здоровья. Значения берутся из [справочника inclusiveness_types](#tag/Obshie-spravochniki/operation/get-dictionaries)
+            Категории особенностей здоровья. Значения — `id` из [справочника inclusiveness_types](#tag/Obshie-spravochniki/operation/get-dictionaries).
+            Можно передать массив строк или массив объектов с полем `id`
           oneOf:
-            - items:
-                type: string
-              type: array
+            - $ref: '#/components/schemas/VacancyInclusivenessTypeIds'
+            - $ref: '#/components/schemas/VacancyInclusivenessTypeItems'
             - $ref: '#/components/schemas/_IncludesNullableObject'
         internship:
           $ref: '#/components/schemas/VacancyInternship'
@@ -18423,6 +18426,26 @@ components:
       nullable: true
       title: Длительность вахты
       type: array
+    VacancyInclusivenessTypeIds:
+      items:
+        type: string
+      title: Идентификаторы категорий особенностей здоровья
+      type: array
+    VacancyInclusivenessTypeItems:
+      items:
+        $ref: '#/components/schemas/VacancyInclusivenessTypeItem'
+      minItems: 1
+      title: Категории особенностей здоровья
+      type: array
+    VacancyInclusivenessTypeItem:
+      properties:
+        id:
+          description: Идентификатор категории из справочника inclusiveness_types
+          type: string
+      required:
+        - id
+      title: Категория особенностей здоровья
+      type: object
     VacancyLanguages:
       description: Список языков вакансии
       items:
@@ -18759,14 +18782,13 @@ components:
           description: |
             Текстовое описание условий доступности
         inclusiveness_types:
-          anyOf:
-            - items:
-                type: string
-              nullable: true
-              type: array
-            - $ref: '#/components/schemas/_IncludesNullableObject'
           description: |
-            Категории особенностей здоровья. Значения берутся из [справочника inclusiveness_types](#tag/Obshie-spravochniki/operation/get-dictionaries)
+            Категории особенностей здоровья. Значения — `id` из [справочника inclusiveness_types](#tag/Obshie-spravochniki/operation/get-dictionaries).
+            Можно передать массив строк или массив объектов с полем `id`
+          oneOf:
+            - $ref: '#/components/schemas/VacancyInclusivenessTypeIds'
+            - $ref: '#/components/schemas/VacancyInclusivenessTypeItems'
+            - $ref: '#/components/schemas/_IncludesNullableObject'
         internship:
           anyOf:
             - $ref: '#/components/schemas/VacancyInternship'

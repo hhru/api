@@ -1,6 +1,22 @@
 # Обновления API
 
 <details>
+<summary><strong>1.58.0 (2026-11-27)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /vacancies` | Нет | • изменены поля ответа: items<br>• изменены поля ответа: contacts<br>• изменены поля ответа: phones<br>• изменены поля ответа: formatted<br>• изменено описание схемы ответа |
+| `POST /vacancies` | Да ⚠️ | • изменены поля тела запроса: contacts, inclusiveness_types<br>• изменены поля тела запроса: phones<br>• изменены поля тела запроса: formatted<br>• изменено описание схемы тела запроса |
+| `POST /vacancies/drafts` | Да ⚠️ | • изменены поля тела запроса: inclusiveness_types |
+| `PUT /vacancies/drafts/{draft_id}` | Да ⚠️ | • изменены поля тела запроса: inclusiveness_types |
+| `GET /vacancies/{vacancy_id}` | Нет | • изменены поля ответа: contacts<br>• изменены поля ответа: phones<br>• изменены поля ответа: formatted<br>• изменено описание схемы ответа |
+| `PUT /vacancies/{vacancy_id}` | Да ⚠️ | • изменены поля тела запроса: contacts, inclusiveness_types<br>• изменены поля тела запроса: phones<br>• изменены поля тела запроса: formatted<br>• изменено описание схемы тела запроса |
+| `GET /vacancies/{vacancy_id}/related_vacancies` | Нет | • изменены поля ответа: items<br>• изменены поля ответа: contacts<br>• изменены поля ответа: phones<br>• изменены поля ответа: formatted<br>• изменено описание схемы ответа |
+| `GET /vacancies/{vacancy_id}/similar_vacancies` | Нет | • изменены поля ответа: items<br>• изменены поля ответа: contacts<br>• изменены поля ответа: phones<br>• изменены поля ответа: formatted<br>• изменено описание схемы ответа |
+
+</details>
+
+<details>
 <summary><strong>1.57.0 (2026-11-24)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |
