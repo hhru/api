@@ -2407,11 +2407,6 @@ components:
             url: 'https://api.hh.ru/resumes/09866c49/download/file-name.pdf?type=pdf'
           rtf:
             url: 'https://api.hh.ru/resumes/09866c49/download/file-name.rtf?type=rtf'
-        download_as_employer:
-          pdf:
-            url: 'https://api.hh.ru/resumes/09866c49/download/file-name.pdf?type=pdf&preview_as_employer=true'
-          rtf:
-            url: 'https://api.hh.ru/resumes/09866c49/download/file-name.rtf?type=rtf&preview_as_employer=true'
         driver_license_types:
           - id: A
         education:
@@ -2626,11 +2621,6 @@ components:
             url: 'https://api.hh.ru/resumes/09866c49/download/file-name.pdf?type=pdf'
           rtf:
             url: 'https://api.hh.ru/resumes/09866c49/download/file-name.rtf?type=rtf'
-        download_as_employer:
-          pdf:
-            url: 'https://api.hh.ru/resumes/09866c49/download/file-name.pdf?type=pdf&preview_as_employer=true'
-          rtf:
-            url: 'https://api.hh.ru/resumes/09866c49/download/file-name.rtf?type=rtf&preview_as_employer=true'
         driver_license_types:
           - id: A
         education:
@@ -11592,12 +11582,6 @@ components:
               allOf:
                 - $ref: '#/components/schemas/ResumeObjectsDownload'
               description: Ссылки для скачивания резюме в разных форматах
-              type: object
-            download_as_employer:
-              allOf:
-                - $ref: '#/components/schemas/ResumeObjectsDownload'
-              description: |
-                Ссылки для скачивания резюме в том виде, в котором его видит посторонний работодатель — со скрытыми полями (ФИО, контакты и т.п.), которые резюме прячет. Присутствует только для владельца резюме
               type: object
             experience_group_by_company:
               description: Группировка опыта работы по компаниям

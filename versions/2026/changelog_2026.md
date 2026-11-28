@@ -1,6 +1,19 @@
 # Обновления API
 
 <details>
+<summary><strong>1.59.0 (2026-11-28)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /negotiations/response` | Нет | • изменены поля ответа: items |
+| `GET /negotiations/{id}` | Да ⚠️ | • изменены поля ответа: resume<br>• удалены поля ответа: download_as_employer |
+| `GET /resumes` | Да ⚠️ | • изменены поля ответа: items<br>• удалены поля ответа: download_as_employer |
+| `GET /resumes/{resume_id}` | Да ⚠️ | • удалены поля ответа: download_as_employer |
+| `GET /vacancies/{vacancy_id}/visitors` | Нет | • изменены поля ответа: items |
+
+</details>
+
+<details>
 <summary><strong>1.58.0 (2026-11-27)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |
