@@ -1,6 +1,15 @@
 # Обновления API
 
 <details>
+<summary><strong>1.60.0 (2026-12-02)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /calls/link` | Да ⚠️ | • обновлено описание метода<br>• изменены параметры: vacancy_id<br>• изменены ответы 403 |
+
+</details>
+
+<details>
 <summary><strong>1.59.0 (2026-11-28)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

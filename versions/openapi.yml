@@ -9985,42 +9985,6 @@ components:
         - value
       title: Ошибка
       type: object
-    ErrorsWebCallAccessErrors:
-      allOf:
-        - $ref: '#/components/schemas/ErrorsCommonErrorRequestId'
-        - properties:
-            errors:
-              description: Массив с данными ошибок
-              items:
-                $ref: '#/components/schemas/ErrorsWebCallAccessError'
-              minItems: 1
-              type: array
-          required:
-            - errors
-          type: object
-      description: Информация о возникших ошибках
-      title: Ошибки доступа
-    ErrorsWebCallAccessError:
-      properties:
-        reason:
-          description: |
-            Ошибки доступа:
-            * `WEB_CALL_NOT_ALLOWED` — звонок недоступен. Возможные причины:
-              резюме не найдено, у соискателя нет телефона для звонка,
-              звонки выключены для соискателя или работодателя,
-              контакты резюме скрыты или недоступны
-          enum:
-            - WEB_CALL_NOT_ALLOWED
-          type: string
-        type:
-          description: Текстовый идентификатор типа ошибки
-          enum:
-            - forbidden
-          type: string
-      required:
-        - type
-      title: Ошибка доступа
-      type: object
     ErrorsWebCallCallHistoryBadArgumentErrors:
       allOf:
         - $ref: '#/components/schemas/ErrorsCommonErrorRequestId'
@@ -10095,6 +10059,56 @@ components:
       required:
         - type
       title: Ошибка в параметре запроса истории звонков
+      type: object
+    ErrorsWebCallCallLinkAccessErrors:
+      allOf:
+        - $ref: '#/components/schemas/ErrorsCommonErrorRequestId'
+        - properties:
+            errors:
+              description: Массив с данными ошибок
+              items:
+                $ref: '#/components/schemas/ErrorsWebCallCallLinkAccessError'
+              minItems: 1
+              type: array
+          required:
+            - errors
+          type: object
+      description: Информация о возникших ошибках
+      title: Ошибки доступа к звонку
+    ErrorsWebCallCallLinkAccessError:
+      additionalProperties: false
+      properties:
+        reason:
+          description: |
+            Причина, по которой звонок недоступен:
+            * `WEB_CALL_DISABLED` — сервис звонков временно выключен
+            * `COUNTRY_NOT_SUPPORTED` — сайт или работодатель из неподдерживаемой страны
+            * `VACANCY_NOT_AVAILABLE` — у менеджера нет права просмотра вакансии из `vacancy_id`
+            * `RESUME_NOT_FOUND` — резюме не найдено или недоступно
+            * `NO_CONTACT_ACCESS` — нет доступа к контактам соискателя
+            * `RESUME_PHONE_NOT_CALLABLE` — в резюме нет телефона для звонка: телефон скрыт соискателем,
+              не указан или номер из неподдерживаемой страны
+            * `WEB_CALL_NOT_ALLOWED` — звонок недоступен по другой причине
+          enum:
+            - WEB_CALL_DISABLED
+            - COUNTRY_NOT_SUPPORTED
+            - VACANCY_NOT_AVAILABLE
+            - RESUME_NOT_FOUND
+            - NO_CONTACT_ACCESS
+            - RESUME_PHONE_NOT_CALLABLE
+            - WEB_CALL_NOT_ALLOWED
+          example: RESUME_PHONE_NOT_CALLABLE
+          type: string
+        type:
+          description: Текстовый идентификатор типа ошибки
+          enum:
+            - forbidden
+          example: forbidden
+          type: string
+      required:
+        - type
+        - reason
+      title: Ошибка доступа к звонку
       type: object
     ErrorsWebCallCallLinkBadArgumentErrors:
       allOf:
@@ -26430,7 +26444,10 @@ paths:
         Поле `link_id` — идентификатор этой ссылки. Передайте его в
         `GET /calls/history?link_id=` и в `link_ids` тела `POST /calls/records/search`
         или `POST /calls/transcripts/search`, чтобы получить звонки, записи и транскрипты
-        именно по этой ссылке
+        именно по этой ссылке.
+
+        Если звонок соискателю недоступен, возвращается ответ `403`,
+        причина указана в поле `reason` ошибки
       operationId: get-calls-link
       tags:
         - Звонки от работодателя соискателю
@@ -26453,6 +26470,9 @@ paths:
             Обязателен для нанимающих менеджеров — без него звонок недоступен
             (ответ `400` с `reason: required`).
             Для обычных менеджеров параметр необязателен.
+
+            Если у менеджера нет права просмотра вакансии, звонок недоступен
+            (ответ `403` с `reason: VACANCY_NOT_AVAILABLE`).
 
             Значение должно быть положительным целым числом, переданным как строка
             (ответ `400` с `reason: must_be_positive_integer` при нарушении)
@@ -26485,7 +26505,7 @@ paths:
               schema:
                 oneOf:
                   - $ref: '#/components/schemas/ErrorsCommonBadAuthorizationErrors'
-                  - $ref: '#/components/schemas/ErrorsWebCallAccessErrors'
+                  - $ref: '#/components/schemas/ErrorsWebCallCallLinkAccessErrors'
   /calls/records/search:
     x-name: /calls/records/search
     post:
