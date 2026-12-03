@@ -1,6 +1,16 @@
 # Обновления API
 
 <details>
+<summary><strong>1.61.0 (2026-12-03)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /negotiations/{id}` | Нет | • добавлены поля ответа: initiator |
+| `POST /negotiations/{nid}/messages` | Да ⚠️ | • изменены ответы 400<br>• добавлены поля ответа: reason, value<br>• изменены поля ответа: type<br>• изменён заголовок схемы ответа |
+
+</details>
+
+<details>
 <summary><strong>1.60.0 (2026-12-02)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

@@ -12700,6 +12700,16 @@ components:
         - $ref: '#/components/schemas/NegotiationsObjectsTopicItemCommon'
         - $ref: '#/components/schemas/NegotiationsNegotiationCommonFields'
         - properties:
+            initiator:
+              description: |
+                Кто инициировал отклик/приглашение.
+
+                * `APPLICANT` — соискатель
+                * `EMPLOYER` — работодатель
+              enum:
+                - APPLICANT
+                - EMPLOYER
+              type: string
             resume:
               description: Короткое представление резюме
               nullable: true
@@ -24786,7 +24796,9 @@ paths:
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ErrorsCommonNotFoundErrors'
+                anyOf:
+                  - $ref: '#/components/schemas/ErrorsCommonNotFoundErrors'
+                  - $ref: '#/components/schemas/ErrorsCommonBadArgumentErrors'
         '403':
           description: Не удалось отправить сообщение
           content:
