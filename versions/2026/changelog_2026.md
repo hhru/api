@@ -1,6 +1,16 @@
 # Обновления API
 
 <details>
+<summary><strong>1.61.1 (2026-12-06)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /resumes` | Нет | • изменены поля ответа: items<br>• добавлены поля ответа: complaint_status |
+| `GET /resumes/{resume_id}` | Нет | • изменены поля ответа: complaint_status |
+
+</details>
+
+<details>
 <summary><strong>1.61.0 (2026-12-03)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

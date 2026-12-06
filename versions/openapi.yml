@@ -2357,6 +2357,7 @@ components:
             url: 'https://api.hh.ru/areas/113'
         complaint_status:
           applicant_topics_are_hidden: false
+          blacklist_scope: null
         contact:
           - comment: Звонить после 12
             contact_value: +7 (495) 552-73-67
@@ -2581,6 +2582,7 @@ components:
             url: 'https://api.hh.ru/areas/113'
         complaint_status:
           applicant_topics_are_hidden: false
+          blacklist_scope: null
         contact:
           - comment: null
             contact_value: null
@@ -2827,6 +2829,9 @@ components:
               url: 'https://api.hh.ru/areas/1'
             can_view_full_info: false
             certificate: []
+            complaint_status:
+              applicant_topics_are_hidden: false
+              blacklist_scope: null
             contact_view_status: NONE
             created_at: '2023-08-04T16:20:48+0300'
             download:
@@ -13403,8 +13408,21 @@ components:
         complaint_status:
           properties:
             applicant_topics_are_hidden:
-              description: 'Информация о том, было ли резюме добавлено в черный список'
+              description: Скрыты ли отклики соискателя от текущего менеджера — черным списком работодателя или личным черным списком менеджера
               type: boolean
+            blacklist_scope:
+              description: |
+                Каким черным списком скрыты отклики соискателя, `null`, если не скрыты:
+                * `EMPLOYER` - черным списком работодателя, от всех менеджеров
+                * `MANAGER` - личным черным списком текущего менеджера
+
+                Если соискатель в обоих списках, возвращается `EMPLOYER`
+              enum:
+                - EMPLOYER
+                - MANAGER
+                - null
+              nullable: true
+              type: string
           type: object
         contact_view_status:
           description: |
@@ -14326,7 +14344,27 @@ components:
       title: Последний статус в истории откликов/приглашений
       type: object
     ResumesSearchForResumesPrivateFields:
-      properties: {}
+      properties:
+        complaint_status:
+          description: Скрыты ли отклики соискателя от текущего менеджера. Возвращается только работодателю
+          properties:
+            applicant_topics_are_hidden:
+              description: Скрыты ли отклики соискателя от текущего менеджера — черным списком работодателя или личным черным списком менеджера
+              type: boolean
+            blacklist_scope:
+              description: |-
+                Каким черным списком скрыты отклики соискателя, `null`, если не скрыты:
+                * `EMPLOYER` - черным списком работодателя, от всех менеджеров
+                * `MANAGER` - личным черным списком текущего менеджера
+
+                Если соискатель в обоих списках, возвращается `EMPLOYER`
+              enum:
+                - EMPLOYER
+                - MANAGER
+                - null
+              nullable: true
+              type: string
+          type: object
       title: Приватные поля при поиске резюме
       type: object
     SalaryStatisticsEvaluationResponse:
