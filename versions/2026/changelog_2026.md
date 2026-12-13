@@ -1,6 +1,20 @@
 # Обновления API
 
 <details>
+<summary><strong>1.61.2 (2026-12-13)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /employers/{employer_id}/vacancies/active` | Нет | • изменены поля ответа: items<br>• изменены поля ответа: negotiations_actions<br>• изменены поля ответа: arguments<br>• изменены поля ответа: id, required_arguments |
+| `POST /negotiations/phone_interview` | Нет | • изменено тело запроса |
+| `GET /negotiations/response` | Нет | • изменены поля ответа: items<br>• изменены поля ответа: arguments<br>• изменены поля ответа: id, required_arguments |
+| `GET /negotiations/{id}` | Нет | • изменены поля ответа: actions<br>• изменены поля ответа: arguments<br>• изменены поля ответа: id, required_arguments |
+| `PUT /negotiations/{id}` | Нет | • изменено тело запроса |
+| `GET /resumes` | Нет | • изменены поля ответа: items<br>• изменены поля ответа: complaint_status |
+
+</details>
+
+<details>
 <summary><strong>1.61.1 (2026-12-06)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

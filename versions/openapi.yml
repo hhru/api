@@ -11324,9 +11324,9 @@ components:
 
             * `resume_id` — идентификатор резюме.
             * `vacancy_id` — идентификатор вакансии.
-            * `message` — сообщение, которое будет отправлено соискателю на электронную почту. Используйте [шаблоны](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-mail-templates) для получения текстов.
-            * `send_sms` — уведомлять ли соискателя о приглашении с помощью SMS. Значение по умолчанию — `false`. Обратите внимание: в SMS-сообщении используется стандартный текст, изменить его нельзя
-            * `address_id` — идентификатор [адреса](#tag/Adresa-rabotodatelya), который будет указан в приглашении
+            * `message` — сообщение соискателю. Сообщение появится в чате отклика/приглашения и будет продублировано на электронную почту соискателя. При переводе в некоторые состояния письмо не будет отправлено. Используйте [шаблоны](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-mail-templates) для получения текстов.
+            * `send_sms` — уведомлять ли соискателя о приглашении с помощью SMS. Значение по умолчанию — `false`. Значение `true` передаётся только вместе с `message`. Обратите внимание: в SMS-сообщении используется стандартный текст, изменить его нельзя
+            * `address_id` — идентификатор [адреса](#tag/Adresa-rabotodatelya), который будет указан в приглашении. Передаётся только вместе с `message`
           enum:
             - resume_id
             - vacancy_id
@@ -11338,7 +11338,7 @@ components:
           description: Обязательность аргумента
           type: boolean
         required_arguments:
-          description: 'Идентификаторы аргументов, которые необходимо приложить, если указан данный аргумент. Например, адрес является необязательным, но при его указании необходимо указать также и сообщение'
+          description: 'Идентификаторы аргументов, которые необходимо приложить, если указан данный аргумент (для `send_sms` — если передано значение `true`). Например, адрес является необязательным, но при его указании необходимо указать также и сообщение'
           items:
             $ref: '#/components/schemas/_IncludesId'
           type: array
@@ -14352,7 +14352,7 @@ components:
               description: Скрыты ли отклики соискателя от текущего менеджера — черным списком работодателя или личным черным списком менеджера
               type: boolean
             blacklist_scope:
-              description: |-
+              description: |
                 Каким черным списком скрыты отклики соискателя, `null`, если не скрыты:
                 * `EMPLOYER` - черным списком работодателя, от всех менеджеров
                 * `MANAGER` - личным черным списком текущего менеджера
@@ -16518,6 +16518,8 @@ components:
         - $ref: '#/components/schemas/VacancyEmployerBlacklisted'
         - $ref: '#/components/schemas/_IncludesEmployerApplicantServicesObject'
         - $ref: '#/components/schemas/VacancyEmployerBages'
+        - properties: {}
+          type: object
       title: Поля работодателя в вакансии
     VacancyEmployerBages:
       properties: {}
@@ -25541,11 +25543,14 @@ paths:
                 vacancy_id:
                   description: Идентификатор вакансии
                   type: string
+                address_id:
+                  description: 'Идентификатор [адреса](#tag/Adresa-rabotodatelya), который будет указан в приглашении. Передаётся только вместе с `message`, иначе вернётся ошибка `bad_argument` со значением `message`'
+                  type: string
                 message:
-                  description: 'Сообщение, которое будет отправлено соискателю на электронную почту. Используйте [шаблоны](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-mail-templates) для получения текстов'
+                  description: 'Сообщение соискателю. Сообщение появится в чате отклика/приглашения и будет продублировано на электронную почту соискателя. Используйте [шаблоны](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-mail-templates) для получения текстов'
                   type: string
                 send_sms:
-                  description: 'Если установлено `true`, соискателю будет отправлено SMS-уведомление о приглашении. Обратите внимание, что в SMS-сообщении используется стандартный текст, изменить его нельзя'
+                  description: 'Если установлено `true`, соискателю будет отправлено SMS-уведомление о приглашении. Значение `true` передаётся только вместе с `message`, иначе вернётся ошибка `bad_argument` со значением `message`. Обратите внимание, что в SMS-сообщении используется стандартный текст, изменить его нельзя'
                   type: boolean
                   default: false
               required:
@@ -25739,13 +25744,13 @@ paths:
                     перечисляя их через амперсанд, например: `topic_id=1&topic_id=2&topic_id=3...&topic_id=50`
                   type: string
                 address_id:
-                  description: 'Идентификатор [адреса](https://api.hh.ru/openapi/redoc#tag/Adresa-rabotodatelya), который будет указан в приглашении'
+                  description: 'Идентификатор [адреса](https://api.hh.ru/openapi/redoc#tag/Adresa-rabotodatelya), который будет указан в приглашении. Передаётся только вместе с `message`, иначе вернётся ошибка `bad_argument` со значением `message`'
                   type: string
                 message:
-                  description: 'Сообщение, которое будет отправлено соискателю на электронную почту. Используйте [шаблоны](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-mail-templates) для получения текстов'
+                  description: 'Сообщение соискателю. Сообщение появится в чате отклика/приглашения и будет продублировано на электронную почту соискателя. При переводе в некоторые состояния письмо не будет отправлено. Используйте [шаблоны](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-mail-templates) для получения текстов'
                   type: string
                 send_sms:
-                  description: 'Если установлено `true`, соискателю будет отправлено SMS-уведомление о приглашении. Обратите внимание, что в SMS-сообщении используется стандартный текст, изменить его нельзя'
+                  description: 'Если установлено `true`, соискателю будет отправлено SMS-уведомление о приглашении. Значение `true` передаётся только вместе с `message`, иначе вернётся ошибка `bad_argument` со значением `message`. Обратите внимание, что в SMS-сообщении используется стандартный текст, изменить его нельзя'
                   type: boolean
                   default: false
               required:
