@@ -1,6 +1,50 @@
 # Обновления API
 
 <details>
+<summary><strong>1.62.0 (2026-12-17)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /common/chats` | Да ⚠️ | • изменены поля ответа: items |
+| `GET /common/chats/{chat_id}/messages` | Да ⚠️ | • изменены поля ответа: block_reason, messages |
+| `GET /employers` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: logo_urls |
+| `GET /employers/{employer_id}` | Да ⚠️ | • изменены поля ответа: branding, logo_urls |
+| `GET /employers/{employer_id}/managers/{manager_id}/negotiations_statistics` | Да ⚠️ | • изменены поля ответа: manager_statistics<br>• изменены поля ответа: politeness |
+| `GET /employers/{employer_id}/negotiations_statistics` | Да ⚠️ | • изменены поля ответа: employer_statistics<br>• изменены поля ответа: politeness |
+| `GET /employers/{employer_id}/services/payable_api_actions/active` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: balance |
+| `GET /employers/{employer_id}/vacancies/active` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: address, department, employer, employer_negotiations_state, negotiations_actions, negotiations_state, salary_range, vacancy_constructor_template<br>• изменены поля ответа: resulting_employer_state |
+| `GET /employers/{employer_id}/vacancies/archived` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: address, department, employer, salary_range<br>• изменены поля ответа: metro |
+| `GET /employers/{employer_id}/vacancies/hidden` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: address, department, employer, salary_range<br>• изменены поля ответа: metro |
+| `POST /negotiations/phone_interview` | Да ⚠️ | • изменено тело запроса |
+| `POST /negotiations/read` | Да ⚠️ | • изменено тело запроса |
+| `GET /negotiations/response` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: resulting_employer_state<br>• изменены поля ответа: download_with_contact, get_with_contact<br>• изменены поля ответа: area, employer, industry |
+| `GET /negotiations/{id}` | Да ⚠️ | • изменены поля ответа: actions, funnel_stage, relevant_experience, resume, test_result, vacancy<br>• изменены поля ответа: resulting_employer_state |
+| `GET /negotiations/{nid}/messages` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: address<br>• изменены поля ответа: metro |
+| `POST /negotiations/{nid}/messages` | Да ⚠️ | • изменены поля ответа: address |
+| `GET /negotiations/{nid}/test/solution` | Да ⚠️ | • изменены поля ответа: test_result<br>• изменены поля ответа: opened_answer |
+| `GET /resumes` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: actions, area, education, experience, gender, last_negotiation, photo<br>• изменены поля ответа: download_with_contact, get_with_contact<br>• изменены поля ответа: area, employer, industry |
+| `GET /resumes/{resume_id}` | Да ⚠️ | • изменены поля ответа: actions, area, creds, education, experience, gender, metro, photo<br>• изменены поля ответа: area, employer, industry |
+| `GET /salary_statistics/paid/salary_evaluation/{area_id}` | Да ⚠️ | • изменены поля ответа: resulting_parameters<br>• изменены поля ответа: indirect_calculation |
+| `GET /vacancies` | Да ⚠️ | • изменены поля ответа: arguments, clusters, items<br>• изменены поля ответа: address, department, employer, insider_interview, salary_range, schedule<br>• изменены поля ответа: items<br>• изменены поля ответа: cluster_group<br>• изменены поля ответа: metro<br>• изменены поля ответа: logo_urls<br>• изменены поля ответа: metro_line, metro_station |
+| `POST /vacancies` | Да ⚠️ | • изменены поля тела запроса: accept_handicapped, accept_incomplete_resumes, accept_kids, allow_messages, manager, response_letter_required, response_notifications, salary_range |
+| `GET /vacancies/drafts` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: auto_publication, scheduled_at |
+| `POST /vacancies/drafts` | Да ⚠️ | • изменены поля тела запроса: salary_range, scheduled_at |
+| `GET /vacancies/drafts/{draft_id}` | Да ⚠️ | • изменены поля ответа: age_restriction, meta_info, salary_range<br>• изменены поля ответа: auto_publication, scheduled_at |
+| `PUT /vacancies/drafts/{draft_id}` | Да ⚠️ | • изменены поля тела запроса: salary_range, scheduled_at |
+| `GET /vacancies/{vacancy_id}` | Да ⚠️ | • изменены поля ответа: address, age_restriction, archived_at, branded_description, department, employer, insider_interview, salary_range и еще 2 |
+| `PUT /vacancies/{vacancy_id}` | Да ⚠️ | • изменены поля тела запроса: accept_handicapped, accept_incomplete_resumes, accept_kids, allow_messages, description, name, response_letter_required, response_notifications и еще 1 |
+| `GET /vacancies/{vacancy_id}/related_vacancies` | Да ⚠️ | • изменены поля ответа: arguments, clusters, items<br>• изменены поля ответа: address, department, employer, insider_interview, salary_range, schedule<br>• изменены поля ответа: items<br>• изменены поля ответа: cluster_group<br>• изменены поля ответа: metro<br>• изменены поля ответа: logo_urls<br>• изменены поля ответа: metro_line, metro_station |
+| `GET /vacancies/{vacancy_id}/similar_vacancies` | Да ⚠️ | • изменены поля ответа: arguments, clusters, items<br>• изменены поля ответа: address, department, employer, insider_interview, salary_range, schedule<br>• изменены поля ответа: items<br>• изменены поля ответа: cluster_group<br>• изменены поля ответа: metro<br>• изменены поля ответа: logo_urls<br>• изменены поля ответа: metro_line, metro_station |
+| `GET /vacancies/{vacancy_id}/upgrades` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: actions<br>• изменены поля ответа: price |
+| `GET /vacancies/{vacancy_id}/visitors` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: download_with_contact, get_with_contact<br>• изменены поля ответа: area, employer, industry |
+| `GET /vacancy_conditions` | Да ⚠️ | • изменены поля ответа: accept_handicapped, accept_incomplete_resumes, accept_kids, accept_labor_contract, accept_temporary, address, age_restriction, allow_messages и еще 38 |
+| `GET /webhook/subscriptions` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: actions |
+| `POST /webhook/subscriptions` | Да ⚠️ | • изменены поля тела запроса: actions |
+| `PUT /webhook/subscriptions/{subscription_id}` | Да ⚠️ | • изменены поля тела запроса: actions |
+
+</details>
+
+<details>
 <summary><strong>1.61.2 (2026-12-13)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

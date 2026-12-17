@@ -5934,11 +5934,9 @@ components:
     ChatsCommonChatBasic:
       properties:
         block_reason:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/ChatsCommonBlockReason'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: string
         creation_time:
           description: Время создания чата
           example: '2024-01-31T00:00:00+0300'
@@ -6345,11 +6343,9 @@ components:
             moved_participant:
               description: |
                 Добавленный/удаленный участник чата. Только для типов сообщения `PARTICIPANT_LEFT` и `PARTICIPANT_JOINED`
-              nullable: true
               oneOf:
                 - $ref: '#/components/schemas/ChatsCommonParticipantShort'
                 - $ref: '#/components/schemas/_IncludesNullableObject'
-              type: object
             text:
               description: Текст сообщения
               nullable: true
@@ -7996,11 +7992,9 @@ components:
           type: string
         balance:
           description: Значения баланса. Только для пакетных услуг
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/EmployerServicesBalance'
-          type: object
         expires_at:
           description: 'Время истечения услуги (в формате [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) с точностью до секунды: `YYYY-MM-DDThh:mm:ss±hhmm`'
           pattern: '^\d{4}-[01]\d-[0-3]\dT[0-2]\d:[0-5]\d:[0-5]\d(?:\.\d+)?((\+|-)[0-1][0-9]{3})?$'
@@ -8117,11 +8111,9 @@ components:
           type: string
         branding:
           description: 'Значение может быть `null`, если у работодателя отсутствует брендирование страницы'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/EmployersBrandingEmployerBranding'
-          type: object
         country_code:
           description: Информация о стране работодателя
           type: string
@@ -8148,11 +8140,9 @@ components:
           type: boolean
         logo_urls:
           description: 'Ссылки на изображения логотипов работодателя разных размеров. `original` — это необработанный логотип, который может быть большого размера. Если изначально загруженный компанией логотип меньше, чем 240px и/или 90px по меньшей стороне, то в соответствующих ключах будут ссылки на изображения оригинального размера. Объект может быть `null`, если компания не загрузила логотип. Клиент должен предусмотреть возможность отсутствия логотипа по указанной ссылке (ответ с кодом `404 Not Found`). Если информация о работодателе используется для описания вакансии, у которой есть брендированный логотип, все ссылки ведут на него. Логотипы 90 и 240 присутствуют не во всех компаниях'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesLogoUrls'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         name:
           description: Название работодателя
           type: string
@@ -8213,11 +8203,9 @@ components:
         constructor:
           properties:
             header_picture:
-              nullable: true
               oneOf:
                 - $ref: '#/components/schemas/EmployersBrandingConstructorHeaderPicture'
                 - $ref: '#/components/schemas/_IncludesNullableObject'
-              type: object
             url:
               description: Ссылка на webview версию бренд страницы
               type: string
@@ -8447,11 +8435,9 @@ components:
           type: string
         logo_urls:
           description: 'Ссылки на изображения логотипов работодателя разных размеров. `original` — это необработанный логотип, который может быть большого размера. Если изначально загруженный компанией логотип меньше, чем 240px и/или 90px по меньшей стороне, то в соответствующих ключах будут ссылки на изображения оригинального размера. Объект может быть `null`, если компания не загрузила логотип. Клиент должен предусмотреть возможность отсутствия логотипа по указанной ссылке (ответ с кодом `404 Not Found`). Логотипы 90 и 240 присутствуют не во всех компаниях'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesLogoUrls'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         name:
           description: Название работодателя
           type: string
@@ -11021,8 +11007,6 @@ components:
                       - $ref: '#/components/schemas/NegotiationsObjectsEmployerTopicResume'
                       - $ref: '#/components/schemas/_IncludesNullableObject'
                     description: Короткое представление резюме
-                    nullable: true
-                    type: object
                 required:
                   - employer_state
                   - templates
@@ -11065,8 +11049,6 @@ components:
                 - $ref: '#/components/schemas/SkillVerificationsTestResultWithUrl'
               description: |
                 Результат выполнения [теста](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-negotiation-test-results), прикрепленного к вакансии
-              nullable: true
-              type: object
           type: object
       title: Общие поля отклика/приглашения
     EmployersEmployersState:
@@ -11108,18 +11090,14 @@ components:
       properties:
         funnel_stage:
           description: Информация об этапе воронки найма
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/EmployersFunnelStage'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         relevant_experience:
           anyOf:
             - $ref: '#/components/schemas/NegotiationsObjectsRelevantExperience'
             - $ref: '#/components/schemas/_IncludesNullableObject'
           description: Релевантный опыт кандидата относительно требований вакансии
-          nullable: true
-          type: object
       title: Общие поле отклика
       type: object
     EmployersFunnelStage:
@@ -11131,11 +11109,9 @@ components:
           $ref: '#/components/schemas/EmployersEmployersState'
         substate:
           description: Информация о подстатусе воронки найма
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/EmployersFunnelSubstate'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
       required:
         - id
         - state
@@ -11166,11 +11142,9 @@ components:
                     type: string
                   logo_urls:
                     description: Ссылки на логотипы компании разных размеров
-                    nullable: true
                     oneOf:
                       - $ref: '#/components/schemas/_IncludesLogoUrls'
                       - $ref: '#/components/schemas/_IncludesNullableObject'
-                    type: object
                 type: object
               months:
                 description: Количество месяцев опыта на этой позиции
@@ -11274,11 +11248,9 @@ components:
               type: boolean
             resulting_employer_state:
               description: 'Документация [Работодательское состояние](#tag/Otklikipriglasheniya-rabotodatelya) по отклику/приглашению, которое будет установлено после совершения действия. Если действие не меняет состояние — `null`'
-              nullable: true
               oneOf:
                 - $ref: '#/components/schemas/_IncludesIdName'
                 - $ref: '#/components/schemas/_IncludesNullableObject'
-              type: object
           required:
             - id
             - name
@@ -11473,11 +11445,9 @@ components:
       properties:
         area:
           description: 'Регион расположения организации. Элемент [справочника регионов](#tag/Obshie-spravochniki/operation/get-areas)'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesIdNameUrl'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         company:
           description: Название организации
           nullable: true
@@ -11492,11 +11462,9 @@ components:
           type: string
         employer:
           description: Работодатель
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/EmployersEmployerInfoShort'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         end:
           description: Окончание работы (дата в формате `ГГГГ-ММ-ДД`)
           nullable: true
@@ -11512,11 +11480,9 @@ components:
           type: array
         industry:
           description: Отрасль компании
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/ResumeObjectsIndustry'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         position:
           description: Должность
           type: string
@@ -11535,11 +11501,9 @@ components:
           type: string
         logo_urls:
           description: 'Ссылки на изображения логотипов работодателя разных размеров. `original` — это необработанный логотип, который может быть большого размера. Если изначально загруженный компанией логотип меньше, чем 240px и/или 90px по меньшей стороне, то в соответствующих ключах будут ссылки на изображения оригинального размера. Объект может быть `null`, если компания не загрузила логотип. Клиент должен предусмотреть возможность отсутствия логотипа по указанной ссылке (ответ с кодом `404 Not Found`). Логотипы 90 и 240 присутствуют не во всех компаниях'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesLogoUrls'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         name:
           description: Название работодателя
           type: string
@@ -11795,21 +11759,17 @@ components:
     ResumeObjectsOneOfDownloadOrNullableObject:
       description: |
         Ссылки для скачивания резюме с контактами (происходит трата услуги) в нескольких форматах ([подробнее](#tag/Prosmotr-rezyume/Ssylki-na-skachivanie-rezyume)). Отображаются, если у работодателя есть подходящая оплаченная услуга открытия контактов и контакты резюме еще не открыты
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/ResumeObjectsDownload'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Ссылки для скачивания резюме с контактами
-      type: object
     ResumeObjectsOneOfUrlOrNullableObject:
       description: |
         Ссылка для получения резюме с контактами (происходит трата услуги). По ссылке возвращается объект аналогичный [просмотру резюме](#tag/Prosmotr-rezyume/operation/get-resume). Отображается, если у работодателя есть подходящая оплаченная услуга открытия контактов и контакты резюме еще не открыты
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/_IncludesUrl'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Ссылка для получения резюме с контактами
-      type: object
     _IncludesUrl:
       properties:
         url:
@@ -11821,12 +11781,10 @@ components:
       type: object
     ResumeObjectsArea:
       description: 'Город проживания. Элемент справочника [areas](#tag/Obshie-spravochniki/operation/get-areas)'
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/_IncludesIdNameUrl'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Город
-      type: object
     ResumeObjectsCertificate:
       properties:
         achieved_at:
@@ -11971,12 +11929,10 @@ components:
       title: Высшее образование
       type: object
     _IncludesEducationLevel:
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/_IncludesIdName'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Уровень образования
-      type: object
     ResumeObjectsExperience:
       allOf:
         - $ref: '#/components/schemas/ResumeObjectsExperienceProperties'
@@ -12013,20 +11969,16 @@ components:
       type: object
     ResumeObjectsGender:
       description: 'Пол соискателя. Возможные значения перечислены в поле `gender` [справочника полей](#tag/Obshie-spravochniki/operation/get-dictionaries)'
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/_IncludesIdName'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Пол соискателя
-      type: object
     ResumeObjectsOneOfPhotoNoId:
       description: Фотография пользователя
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/ResumeObjectsPhotoNoId'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Фотография
-      type: object
     ResumeObjectsPhotoNoId:
       properties:
         '40':
@@ -12467,11 +12419,9 @@ components:
         - $ref: '#/components/schemas/NegotiationsMessage'
         - properties:
             address:
-              nullable: true
               oneOf:
                 - $ref: '#/components/schemas/VacancyAddressOutput'
                 - $ref: '#/components/schemas/_IncludesNullableObject'
-              type: object
           type: object
       title: Подтверждение отправки
       type: object
@@ -12675,11 +12625,9 @@ components:
           nullable: true
           type: number
         metro:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/_IncludesMetroStation'
-          type: object
         metro_stations:
           items:
             $ref: '#/components/schemas/_IncludesMetroStation'
@@ -12717,18 +12665,14 @@ components:
               type: string
             resume:
               description: Короткое представление резюме
-              nullable: true
               oneOf:
                 - $ref: '#/components/schemas/_IncludesNullableObject'
                 - $ref: '#/components/schemas/NegotiationsObjectsEmployerTopicResume'
-              type: object
             vacancy:
               description: Короткое представление вакансии
-              nullable: true
               oneOf:
                 - $ref: '#/components/schemas/VacanciesNegotiationsVacancyShort'
                 - $ref: '#/components/schemas/_IncludesNullableObject'
-              type: object
           type: object
       title: Информация об отклике/приглашении (работодатель)
       type: object
@@ -12785,11 +12729,9 @@ components:
           $ref: '#/components/schemas/VacancySalary'
           deprecated: true
         salary_range:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancySalaryRangeSalaryRangeOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         show_contacts:
           $ref: '#/components/schemas/VacancyShowContactsNotNull'
         show_logo_in_search:
@@ -12829,12 +12771,10 @@ components:
       type: object
     VacanciesObjectsDepartment:
       description: Департамент
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/VacancyDepartmentOutput'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Объект
-      type: object
     VacancyDepartmentOutput:
       allOf:
         - $ref: '#/components/schemas/VacancyDepartment'
@@ -12856,12 +12796,10 @@ components:
       type: object
     VacanciesObjectsEmployer:
       description: Информация о компании работодателя
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/VacanciesObjectsVacanciesEmployer'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Объект
-      type: object
     VacanciesObjectsVacanciesEmployer:
       anyOf:
         - $ref: '#/components/schemas/VacanciesEmployerPublic'
@@ -12891,11 +12829,9 @@ components:
           type: boolean
         logo_urls:
           description: Ссылки на логотипы работодателя разных размеров
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesLogoUrls'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         name:
           description: Название компании
           example: HeadHunter
@@ -12934,12 +12870,10 @@ components:
       type: object
     VacanciesObjectsInsiderInterview:
       description: Объект с информацией об интервью о жизни в компании
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/VacancyInsiderInterview'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Объект
-      type: object
     VacancyInsiderInterview:
       properties:
         id:
@@ -13031,11 +12965,9 @@ components:
           description: 'Код валюты из [справочника currency](#tag/Obshie-spravochniki/operation/get-dictionaries)'
           type: string
         frequency:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancySalaryRangeSalaryRangeFrequencyOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         from:
           description: Нижняя граница зарплаты
           nullable: true
@@ -13183,11 +13115,9 @@ components:
           type: array
         opened_answer:
           description: Вариант ответа на открытый вопрос
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/SkillVerificationsOpenedAnswer'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         question:
           description: Текст вопроса
           type: string
@@ -13235,11 +13165,9 @@ components:
           type: number
         politeness:
           description: Индекс вежливости
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/NegotiationsObjectsPoliteness'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         received:
           description: 'Количество откликов на вакансии, полученных за период (последние 30 дней)'
           type: number
@@ -13827,12 +13755,10 @@ components:
       title: Полное представление резюме
       type: object
     CredsResumeCreds:
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/CredsCreds'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Креды
-      type: object
     CredsCreds:
       description: |
         Документы, подтверждающие наличие у соискателя опыта или квалификации для выполнения определенного вида деятельности. 
@@ -13933,12 +13859,10 @@ components:
       title: Категория водительских прав
       type: object
     ResumeObjectsOneOfMetroStation:
-      nullable: true
       oneOf:
         - $ref: '#/components/schemas/ResumeObjectsMetroStation'
         - $ref: '#/components/schemas/_IncludesNullableObject'
       title: Станция метро
-      type: object
     ResumeObjectsMetroStation:
       description: |
         Ближайшая станция метро. Элемент справочника [metro](#tag/Obshie-spravochniki/operation/get-metro-stations)
@@ -14336,11 +14260,9 @@ components:
       properties:
         last_negotiation:
           description: Информация о последнем статусе в истории откликов/приглашений
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/ResumesNegotiationNano'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
       title: Последний статус в истории откликов/приглашений
       type: object
     ResumesSearchForResumesPrivateFields:
@@ -14433,11 +14355,9 @@ components:
           type: array
         indirect_calculation:
           description: Параметры косвенной оценки зарплат
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/SalaryStatisticsIndirectCalculation'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         industries:
           description: Отрасли
           items:
@@ -15331,11 +15251,9 @@ components:
           $ref: '#/components/schemas/VacancySalary'
           deprecated: true
         salary_range:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancySalaryRangeSalaryRangeOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         show_contacts:
           $ref: '#/components/schemas/VacancyShowContacts'
         show_logo_in_search:
@@ -15579,11 +15497,9 @@ components:
           type: string
         cluster_group:
           description: 'Группа кластеров, которая связана с данным параметром'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesIdName'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         disable_url:
           description: 'URL поиска вакансий, который получится, если перестать учитывать в поиске данный параметр'
           type: string
@@ -15647,17 +15563,13 @@ components:
           description: Количество вакансий в данном элементе кластера
           type: number
         metro_line:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/_IncludesClusterMetroLine'
-          type: object
         metro_station:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/_IncludesClusterMetroStation'
-          type: object
         name:
           description: Название элемента кластера
           type: string
@@ -15923,18 +15835,14 @@ components:
           $ref: '#/components/schemas/VacancySalary'
           deprecated: true
         salary_range:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancySalaryRangeSalaryRangeOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         schedule:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyScheduleOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         show_contacts:
           $ref: '#/components/schemas/VacancyShowContacts'
         sort_point_distance:
@@ -16337,11 +16245,9 @@ components:
           $ref: '#/components/schemas/VacancyAcceptTemporary'
           deprecated: true
         age_restriction:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyAgeRestrictionOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         allow_messages:
           $ref: '#/components/schemas/VacancyAllowMessages'
         alternate_url:
@@ -16360,11 +16266,9 @@ components:
           $ref: '#/components/schemas/VacancyDeprecatedBillingTypeOutput'
           description: 'Заменён на параметр [vacancy_properties](#tag/Uslugi-rabotodatelya/operation/get-vacancy-available-services-list)'
         branded_description:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyBrandedDescription'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: string
         civil_law_contracts:
           $ref: '#/components/schemas/VacancyCivilLawContractsCivilLawContractsOutput'
         closed_for_applicants:
@@ -16384,11 +16288,9 @@ components:
         driver_license_types:
           $ref: '#/components/schemas/VacancyDriverLicenseTypes'
         employer:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacanciesVacancyEmployer'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         employment:
           $ref: '#/components/schemas/VacancyEmploymentOutput'
           deprecated: true
@@ -16438,11 +16340,9 @@ components:
           $ref: '#/components/schemas/VacancySalary'
           deprecated: true
         salary_range:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancySalaryRangeSalaryRangeOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         schedule:
           $ref: '#/components/schemas/VacancyScheduleOutput'
           deprecated: true
@@ -16458,17 +16358,13 @@ components:
           $ref: '#/components/schemas/VacancyResponseFieldsOwnVacancyTypeOutput'
         vacancy_constructor_template:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyVacancyConstructorTemplate'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         video_vacancy:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyVideoVacancyVideoVacancyItem'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         work_format:
           $ref: '#/components/schemas/VacancyWorkFormatWorkFormatOutput'
         work_schedule_by_days:
@@ -16766,11 +16662,9 @@ components:
       properties:
         bottom_picture:
           description: Информация по нижней картинке шаблона
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacancyPicture'
-          type: object
         id:
           description: ID шаблона
           type: number
@@ -16779,11 +16673,9 @@ components:
           type: string
         top_picture:
           description: Информация по верхней картинке шаблона
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacancyPicture'
-          type: object
       title: Шаблон конструктора вакансии
       type: object
     VacancyPicture:
@@ -16808,11 +16700,9 @@ components:
       description: 'Данные по видео вакансии, либо `null`, если она не подключена'
       properties:
         cover_picture:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyVideoVacancyCoverPicture'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         video:
           $ref: '#/components/schemas/VacancyVideoVacancyVideo'
           nullable: false
@@ -16866,14 +16756,11 @@ components:
       type: object
     VacancyAddressCommon:
       description: Адрес
-      nullable: true
       properties:
         address:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyAddressOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
       title: Адрес
       type: object
     VacancyBillingTypeObject:
@@ -16918,11 +16805,9 @@ components:
             - $ref: '#/components/schemas/VacanciesAddress'
             - $ref: '#/components/schemas/VacancyAddressCanEdit'
         archived_at:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyArchivedAt'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         branded_template:
           $ref: '#/components/schemas/VacancyBrandedTemplate'
         can_upgrade_billing_type:
@@ -17076,297 +16961,205 @@ components:
       properties:
         accept_handicapped:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         accept_incomplete_resumes:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         accept_kids:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         accept_labor_contract:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         accept_temporary:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         address:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsAddressCondition'
-          type: object
         age_restriction:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         allow_messages:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         area:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         auto_response:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsAutoResponseCondition'
-          type: object
         billing_type:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         branded_template:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredLengthWithTitle'
-          type: object
         civil_law_contracts:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         closed_for_applicants:
           description: 'Станет обязательным полем, как только поля type и billing_type будут удалены'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         code:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredLengthWithTitle'
-          type: object
         contacts:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsContactsCondition'
-          type: object
         custom_employer_name:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredLengthWithTitle'
-          type: object
         department:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredLengthWithTitle'
-          type: object
         description:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredLengthWithTitle'
-          type: object
         driver_license_types:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         employment:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         employment_form:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         experience:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         fly_in_fly_out_duration:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         inclusiveness_description:
           description: |
             Объект правил для `inclusiveness_description`: обычно `required`, `max_length`, при необходимости также `min_length` и другие ключи
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredLengthWithTitle'
-          type: object
         inclusiveness_types:
           description: |
             Объект правил для `inclusiveness_types`: ключ `required` и другие стандартные ключи условий
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsInclusivenessTypesCondition'
-          type: object
         key_skills:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         languages:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         manager:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         name:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredLengthWithTitle'
-          type: object
         professional_roles:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         response_letter_required:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         response_notifications:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         response_url:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsResponseUrlCondition'
-          type: object
         salary:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsSalaryCondition'
-          type: object
         salary_range:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsSalaryRangeCondition'
-          type: object
         schedule:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         test:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsTestCondition'
-          type: object
         type:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         vacancy_properties:
           description: 'Станет обязательным полем, как только поля type и billing_type будут удалены'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         work_format:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         work_schedule_by_days:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         working_days:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         working_hours:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         working_time_intervals:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
         working_time_modes:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredCountWithTitle'
-          type: object
       title: Условия заполнения полей
       type: object
     VacanciesVacancyConditionFieldsAddressCondition:
@@ -17379,14 +17172,11 @@ components:
       title: Условия заполнения адреса
       type: object
     VacanciesVacancyConditionFieldsAddressFields:
-      nullable: true
       properties:
         show_metro_only:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequired'
-          type: object
       title: Условия для полей
       type: object
     VacanciesVacancyConditionFieldsRequired:
@@ -17417,20 +17207,15 @@ components:
       title: Условия заполнения контактов
       type: object
     VacanciesVacancyConditionFieldsContactFields:
-      nullable: true
       properties:
         name:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredLengthWithTitle'
-          type: object
         phones:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsPhoneCondition'
-          type: object
       title: Условия для полей
       type: object
     VacanciesVacancyConditionFieldsPhoneCondition:
@@ -17443,20 +17228,15 @@ components:
       title: Условия заполнения телефона
       type: object
     VacanciesVacancyConditionFieldsPhoneFields:
-      nullable: true
       properties:
         comment:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredLengthWithTitle'
-          type: object
         number:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsNumberCondition'
-          type: object
       title: Условия для полей
       type: object
     VacanciesVacancyConditionFieldsNumberCondition:
@@ -17530,32 +17310,23 @@ components:
       title: Условия заполнения зарплаты
       type: object
     VacanciesVacancyConditionFieldsSalaryFields:
-      nullable: true
       properties:
         currency:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         from:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredValueWithTitle'
-          type: object
         gross:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         to:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredValueWithTitle'
-          type: object
       title: Условия для полей
       type: object
     VacanciesVacancyConditionFieldsRequiredValueWithTitle:
@@ -17586,44 +17357,31 @@ components:
       title: Условия заполнения зарплаты
       type: object
     VacanciesVacancyConditionFieldsSalaryRangeFields:
-      nullable: true
       properties:
         currency:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         frequency:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         from:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredValueWithTitle'
-          type: object
         gross:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         mode:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredWithTitle'
-          type: object
         to:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequiredValueWithTitle'
-          type: object
       title: Условия для полей
       type: object
     VacanciesVacancyConditionFieldsTestCondition:
@@ -17636,14 +17394,11 @@ components:
       title: Условия заполнения теста
       type: object
     VacanciesVacancyConditionFieldsTestFields:
-      nullable: true
       properties:
         required:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesNullableObject'
             - $ref: '#/components/schemas/VacanciesVacancyConditionFieldsRequired'
-          type: object
       title: Условия для полей
       type: object
     VacanciesVacancyListResponse:
@@ -17677,11 +17432,9 @@ components:
     VacanciesActiveVacancyFields:
       properties:
         address:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacanciesAddress'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         can_upgrade_billing_type:
           $ref: '#/components/schemas/VacancyCanUpgradeBillingType'
         closed_for_applicants:
@@ -17792,11 +17545,9 @@ components:
         - properties:
             vacancy_constructor_template:
               deprecated: true
-              nullable: true
               oneOf:
                 - $ref: '#/components/schemas/VacancyVacancyConstructorTemplate'
                 - $ref: '#/components/schemas/_IncludesNullableObject'
-              type: object
             vacancy_properties:
               $ref: '#/components/schemas/VacancyPublicationVacancyProperties'
           type: object
@@ -17805,11 +17556,9 @@ components:
     VacanciesMatchVacancyFields:
       properties:
         address:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacanciesAddress'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         can_invite:
           description: Можно ли пригласить соискателя на данную вакансию
           type: boolean
@@ -17818,11 +17567,9 @@ components:
           type: string
         employer_negotiations_state:
           description: 'Работодательское состояние отклика/приглашения для этой вакансии с указанным резюме, либо `null` если отклика/приглашения не было. Возможные значения перечислены в поле `employer_states` в [списке работодательских состояний по вакансии](#tag/Otklikipriglasheniya-rabotodatelya/operation/get-negotiations)'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesIdName'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         manager:
           $ref: '#/components/schemas/VacancyManagerOutput'
         negotiations_actions:
@@ -17833,11 +17580,9 @@ components:
           type: array
         negotiations_state:
           description: 'Состояние отклика/приглашения для этой вакансии с указанным резюме, либо `null` если отклика/приглашения не было. Возможные значения перечислены в поле `negotiations_state` в [справочнике полей](#tag/Obshie-spravochniki/operation/get-dictionaries)'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesIdName'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         sort_point_distance:
           description: |
             Расстояние в метрах между центром сортировки (заданной параметрами `sort_point_lat`, `sort_point_lng`) и указанным в вакансии адресом. В случае, если в адресе указаны только станции метро, выдается расстояние между центром сортировки и средней геометрической точкой указанных станций.
@@ -18008,11 +17753,9 @@ components:
           type: integer
         price:
           description: Стоимость публикации. Возвращается только для действий с `actions.type=buy`
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacanciesUpgradeFieldsPrice'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         type:
           description: |
             Тип действия:
@@ -18116,11 +17859,9 @@ components:
       properties:
         job_search_status:
           description: Информация о статусе поиска работы соискателем
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/_IncludesIdNameLastChangeTime'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
       title: Статус поиска работы соискателем
       type: object
     VacancyCreate:
@@ -18155,11 +17896,9 @@ components:
         employer_service_id:
           $ref: '#/components/schemas/ServicesEmployerServiceId'
         manager:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyManagerPost'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         name:
           $ref: '#/components/schemas/VacancyName'
         previous_id:
@@ -18228,11 +17967,9 @@ components:
         employer_service_id:
           $ref: '#/components/schemas/ServicesEmployerServiceId'
         manager:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyManagerPost'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         name:
           $ref: '#/components/schemas/VacancyName'
         previous_id:
@@ -18276,24 +18013,18 @@ components:
           description: |
             Указание, что вакансия доступна для соискателей с инвалидностью. Вместо него нужно использовать `inclusiveness_types` и `inclusiveness_description`.
             Для обратной совместимости, если указать `accept_handicapped=true`, то это перезапишет все текущие значения поля `inclusiveness_types` и установит специальное значение `UNSPECIFIED`
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyAcceptHandicappedSetter'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: boolean
         accept_incomplete_resumes:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyAcceptIncompleteResumes'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: boolean
         accept_kids:
           deprecated: true
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyAcceptKids'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: boolean
         accept_labor_contract:
           $ref: '#/components/schemas/VacancyAcceptLaborContract'
         accept_temporary:
@@ -18310,11 +18041,9 @@ components:
 
             После получения права, появится возможность публиковать новые вакансии с данным параметром, либо обновлять имеющиеся вакансии
         allow_messages:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyAllowMessages'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: boolean
         auto_response:
           $ref: '#/components/schemas/VacancyAutoResponse'
         branded_template:
@@ -18373,28 +18102,22 @@ components:
         professional_roles:
           $ref: '#/components/schemas/VacancyProfessionalRoles'
         response_letter_required:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyResponseLetterRequired'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: boolean
         response_notifications:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyResponseNotifications'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: boolean
         response_url:
           $ref: '#/components/schemas/VacancyResponseUrl'
         salary:
           $ref: '#/components/schemas/VacancySalary'
           deprecated: true
         salary_range:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancySalaryRangeSalaryRange'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         schedule:
           $ref: '#/components/schemas/VacancySchedule'
           deprecated: true
@@ -18507,11 +18230,9 @@ components:
           description: 'Код валюты из [справочника currency](#tag/Obshie-spravochniki/operation/get-dictionaries)'
           type: string
         frequency:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancySalaryRangeSalaryRangeFrequency'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         from:
           description: Нижняя граница зарплаты
           nullable: true
@@ -18888,11 +18609,9 @@ components:
             - $ref: '#/components/schemas/_IncludesNullableObject'
           deprecated: true
         scheduled_at:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyDraftScheduledAt'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: string
         test:
           anyOf:
             - $ref: '#/components/schemas/VacancyDraftTest'
@@ -19244,11 +18963,9 @@ components:
       properties:
         auto_publication:
           description: 'Состояние автопубликации. Объект при активной автопубликации, иначе null'
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyDraftAutoPublicationState'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         completed_fields_percentage:
           description: Процент заполнения черновика
           type: number
@@ -19289,11 +19006,9 @@ components:
           nullable: true
           type: array
         scheduled_at:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyDraftScheduledAt'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: string
         validation_errors:
           description: 'Поля, которые были сохранены при создании черновика, с соответствующими ошибками, которые необходимо поправить для успешной публикации вакансии на основе черновика'
           items:
@@ -19367,11 +19082,9 @@ components:
           $ref: '#/components/schemas/VacancyAcceptTemporary'
           deprecated: true
         age_restriction:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyAgeRestrictionOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         allow_messages:
           $ref: '#/components/schemas/VacancyAllowMessages'
         auto_response:
@@ -19425,11 +19138,9 @@ components:
           $ref: '#/components/schemas/VacancySalary'
           deprecated: true
         salary_range:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancySalaryRangeSalaryRangeOutput'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          type: object
         schedule:
           $ref: '#/components/schemas/VacancyScheduleOutput'
           deprecated: true
@@ -19624,12 +19335,10 @@ components:
       description: 'Поля, передаваемые в запросе на редактирование вакансии'
       properties:
         description:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyDescription'
             - $ref: '#/components/schemas/_IncludesNullableObject'
         name:
-          nullable: true
           oneOf:
             - $ref: '#/components/schemas/VacancyName'
             - $ref: '#/components/schemas/_IncludesNullableObject'
@@ -20212,6 +19921,7 @@ components:
             - $ref: '#/components/schemas/WebhookPayloadVacancyProlongation'
             - $ref: '#/components/schemas/WebhookPayloadVacancyChange'
             - $ref: '#/components/schemas/WebhookPayloadNegotiationEmployerStateChange'
+            - $ref: '#/components/schemas/WebhookPayloadCallFinished'
         subscription_id:
           description: Идентификатор подписки
           type: string
@@ -20226,6 +19936,67 @@ components:
         - user_id
         - payload
       title: Сообщение о событии на уровне менеджера
+      type: object
+    WebhookPayloadCallFinished:
+      description: |
+        Завершение звонка между работодателем и соискателем. Приходит по исходящим и входящим звонкам,
+        состоявшимся и несостоявшимся.
+        Подробности звонка доступны в `GET /calls/history`, запись — в `POST /calls/records/search`
+      properties:
+        call_id:
+          description: Идентификатор звонка. Совпадает с `id` звонка в `GET /calls/history`
+          type: string
+        direction:
+          description: |
+            Направление звонка.
+            `outgoing` — менеджер звонит соискателю.
+            `incoming` — соискатель звонит работодателю
+          enum:
+            - outgoing
+            - incoming
+          type: string
+        duration_seconds:
+          description: Длительность звонка в секундах. Может отсутствовать у несостоявшегося звонка
+          type: integer
+        employer_manager_id:
+          description: |
+            Идентификатор менеджера работодателя. Для исходящего звонка — менеджер, совершивший звонок,
+            для входящего — менеджер, которому позвонил соискатель. Если соискатель звонит по вакансии, это менеджер вакансии
+          type: string
+        has_record:
+          description: |
+            Признак того, что у звонка есть запись, доступная работодателю.
+            Файл записи может появиться с задержкой после завершения звонка.
+            Отсутствует, если на момент завершения звонка о записи ничего не известно
+          type: boolean
+        link_id:
+          description: 'Идентификатор ссылки из ответа `GET /calls/link`. Отсутствует, если звонок начат не по ссылке'
+          format: uuid
+          type: string
+        occurred_at:
+          description: |
+            Время, когда завершение звонка зафиксировано, в формате [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601)
+            с точностью до секунды: `YYYY-MM-DDThh:mm:ss±hhmm`
+          example: '2026-12-10T12:00:00+0300'
+          type: string
+        resume_id:
+          description: 'Идентификатор резюме. Отсутствует, если звонок не связан с резюме или идентификатор получить не удалось'
+          type: string
+        successful:
+          description: |
+            Признак успешного завершения звонка. `false`, если на звонок не ответили,
+            звонок сорвался или ответил автоответчик
+          type: boolean
+        vacancy_id:
+          description: 'Идентификатор вакансии. Отсутствует, если звонок не связан с вакансией'
+          type: string
+      required:
+        - call_id
+        - direction
+        - employer_manager_id
+        - successful
+        - occurred_at
+      title: CALL_FINISHED
       type: object
     WebhookPayloadChatCreated:
       description: Создание чата
@@ -20587,6 +20358,7 @@ components:
           description: Cписок событий
           discriminator:
             mapping:
+              CALL_FINISHED: '#/components/schemas/WebhookActionCallFinished'
               CHAT_CREATED: '#/components/schemas/WebhookActionChatCreated'
               CHAT_MESSAGE_CREATED: '#/components/schemas/WebhookActionChatMessageCreated'
               CHAT_MESSAGE_DELETED: '#/components/schemas/WebhookActionChatMessageDeleted'
@@ -20612,6 +20384,7 @@ components:
               - $ref: '#/components/schemas/WebhookActionChatMessageDeleted'
               - $ref: '#/components/schemas/WebhookActionChatCreated'
               - $ref: '#/components/schemas/WebhookActionNegotiationEmployerStateChange'
+              - $ref: '#/components/schemas/WebhookActionCallFinished'
           minItems: 1
           type: array
         url:
@@ -20623,6 +20396,21 @@ components:
         - url
         - actions
       title: Объект подписки
+      type: object
+    WebhookActionCallFinished:
+      additionalProperties: false
+      properties:
+        type:
+          description: |
+            Завершение звонка между работодателем и соискателем, состоявшегося или несостоявшегося.
+            Событие присылается менеджеру работодателя: по исходящему звонку — менеджеру, который его совершил,
+            по входящему — менеджеру, которому позвонил соискатель. Если соискатель звонит по вакансии, это менеджер вакансии
+          enum:
+            - CALL_FINISHED
+          type: string
+      required:
+        - type
+      title: Подписка на CALL_FINISHED
       type: object
     WebhookActionChatCreated:
       additionalProperties: false
@@ -20683,7 +20471,6 @@ components:
           anyOf:
             - $ref: '#/components/schemas/WebhookActionVacancyOnlyMineSettings'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          nullable: true
         type:
           description: |
             Перемещение резюме кандидата на другой этап вакансии.
@@ -20720,7 +20507,6 @@ components:
           anyOf:
             - $ref: '#/components/schemas/WebhookActionVacancyOnlyMineSettings'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          nullable: true
         type:
           description: Новый отклик на вакансию. Данное событие будет вызываться только на отклик со стороны соискателя
           enum:
@@ -20737,7 +20523,6 @@ components:
           anyOf:
             - $ref: '#/components/schemas/WebhookActionVacancyOnlyMineSettings'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          nullable: true
         type:
           description: 'Новый отклик или приглашение на вакансию. Данное событие будет вызываться как на отклик со стороны соискателя, так и на приглашение со стороны работодателя'
           enum:
@@ -20754,7 +20539,6 @@ components:
           anyOf:
             - $ref: '#/components/schemas/WebhookActionVacancyOnlyMineSettings'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          nullable: true
         type:
           description: Архивация вакансии
           enum:
@@ -20771,7 +20555,6 @@ components:
           anyOf:
             - $ref: '#/components/schemas/WebhookActionVacancyOnlyMineSettings'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          nullable: true
         type:
           description: |
             Изменение вакансии. Аккумулирует изменения, внесенные за несколько последних секунд, и отправляет вебхук, содержащий время последнего изменения.
@@ -20791,7 +20574,6 @@ components:
           anyOf:
             - $ref: '#/components/schemas/WebhookActionVacancyOnlyMineSettings'
             - $ref: '#/components/schemas/_IncludesNullableObject'
-          nullable: true
         type:
           description: Продление вакансии
           enum:
@@ -20820,6 +20602,7 @@ components:
           description: 'Cписок событий, на которые нужно подписаться'
           discriminator:
             mapping:
+              CALL_FINISHED: '#/components/schemas/WebhookActionCallFinished'
               CHAT_CREATED: '#/components/schemas/WebhookActionChatCreated'
               CHAT_MESSAGE_CREATED: '#/components/schemas/WebhookActionChatMessageCreated'
               CHAT_MESSAGE_DELETED: '#/components/schemas/WebhookActionChatMessageDeleted'
@@ -20845,6 +20628,7 @@ components:
               - $ref: '#/components/schemas/WebhookActionChatMessageDeleted'
               - $ref: '#/components/schemas/WebhookActionChatCreated'
               - $ref: '#/components/schemas/WebhookActionNegotiationEmployerStateChange'
+              - $ref: '#/components/schemas/WebhookActionCallFinished'
           minItems: 1
           type: array
         url:
@@ -25160,7 +24944,7 @@ paths:
                 topic_id:
                   description: Идентификаторы откликов. Переданные в параметре отклики должны принадлежать одной вакансии
                   type: string
-                  maximum: 50
+                  maxLength: 50
               required:
                 - topic_id
       responses:
@@ -25539,7 +25323,7 @@ paths:
                 resume_id:
                   description: Идентификатор резюме
                   type: string
-                  maximum: 50
+                  maxLength: 50
                 vacancy_id:
                   description: Идентификатор вакансии
                   type: string
