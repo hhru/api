@@ -895,8 +895,6 @@ components:
         vacancy_label:
           - id: with_address
             name: Только с адресом
-          - id: accept_handicapped
-            name: Только доступные для людей с инвалидностью
           - id: not_from_agency
             name: Без вакансий агентств
           - id: accept_kids
@@ -1806,6 +1804,11 @@ components:
               salary:
                 amount: 1500
                 currency: USD
+              setka_recommendations:
+                items:
+                  - avatar_url: null
+                    name: Анна С.
+                total: 1
               title: Начинающий специалист
               total_experience:
                 months: 17
@@ -2536,6 +2539,25 @@ components:
         schedules:
           - id: flexible
             name: Гибкий график
+        setka_recommendations:
+          companies:
+            - employer_id: '123'
+              total: 1
+              url: null
+          items:
+            - avatar_url: 'https://example.com/avatar.jpg'
+              companies:
+                - employer_id: '123'
+                  logo_url: null
+                  name: Example
+              created_at: '2026-11-11T09:10:36+0300'
+              name: Анна Смирнова
+              position: Аналитик
+              role: COLLEAGUE
+              text: Работали вместе над запуском сервиса.
+              url: 'https://setka.ru/example'
+          total: 1
+          url: 'https://setka.ru/example/recommendations'
         site:
           - type:
               id: skype
@@ -2898,6 +2920,11 @@ components:
             salary:
               amount: 1500
               currency: USD
+            setka_recommendations:
+              items:
+                - avatar_url: null
+                  name: Анна С.
+              total: 1
             title: TEST_RESUME
             total_experience:
               months: 18
@@ -10001,7 +10028,8 @@ components:
           description: |
             Причина ошибки. Возможные значения:
               * `must_be_positive_integer` — значение должно быть положительным целым числом.
-                Для `vacancy_id` и `per_page`
+                Для `vacancy_id`, `employer_manager_id` и `per_page`
+              * `too_many_items` — передано больше 100 значений `vacancy_id` или больше 100 значений `employer_manager_id`
               * `max_value` — значение превышает допустимый максимум. Для `per_page` максимум 500
               * `must_be_one_of` — значение должно быть одним из допустимых. Для `direction`
                 допустимы `outgoing` и `incoming`. Для `successful`, `with_resume`,
@@ -10014,6 +10042,7 @@ components:
               * `invalid` — запрос некорректный
           enum:
             - must_be_positive_integer
+            - too_many_items
             - max_value
             - must_be_one_of
             - must_be_uuid
@@ -10033,6 +10062,7 @@ components:
           description: Название поля с ошибкой
           enum:
             - vacancy_id
+            - employer_manager_id
             - per_page
             - direction
             - successful
@@ -11007,6 +11037,9 @@ components:
                       - $ref: '#/components/schemas/NegotiationsObjectsEmployerTopicResume'
                       - $ref: '#/components/schemas/_IncludesNullableObject'
                     description: Короткое представление резюме
+                    properties:
+                      setka_recommendations:
+                        $ref: '#/components/schemas/ResumeObjectsSetkaRecommendations'
                 required:
                   - employer_state
                   - templates
@@ -12266,6 +12299,33 @@ components:
           type: string
       title: Объект профессиональной роли
       type: object
+    ResumeObjectsSetkaRecommendations:
+      properties:
+        items:
+          items:
+            $ref: '#/components/schemas/ResumeObjectsSetkaRecommendationAuthor'
+          type: array
+        total:
+          description: Общее количество рекомендаций. Может превышать длину списка `items`
+          type: integer
+      required:
+        - total
+        - items
+      title: Краткий список рекомендаций коллег из Сетки
+      type: object
+    ResumeObjectsSetkaRecommendationAuthor:
+      properties:
+        avatar_url:
+          description: Ссылка на фото автора
+          nullable: true
+          type: string
+        name:
+          description: Имя автора с учётом доступности контактов
+          type: string
+      required:
+        - name
+      title: Автор рекомендации в Сетке
+      type: object
     _IncludesSortingType:
       properties:
         ordered_by:
@@ -13314,8 +13374,90 @@ components:
       anyOf:
         - $ref: '#/components/schemas/ResumeResumeForEmployer'
       description: Информация о резюме
+      properties:
+        setka_recommendations:
+          $ref: '#/components/schemas/ResumeObjectsSetkaRecommendationsFull'
       title: Резюме
       type: object
+    ResumeObjectsSetkaRecommendationsFull:
+      properties:
+        companies:
+          description: Рекомендации по компаниям
+          items:
+            properties:
+              employer_id:
+                description: Идентификатор работодателя на hh.ru
+                nullable: true
+                type: string
+              total:
+                description: Количество рекомендаций в компании
+                type: integer
+              url:
+                description: Ссылка на рекомендации в компании
+                nullable: true
+                type: string
+            title: Рекомендации в компании
+            type: object
+          type: array
+        items:
+          items:
+            $ref: '#/components/schemas/ResumeObjectsSetkaRecommendation'
+          type: array
+        total:
+          description: Общее количество рекомендаций. Может превышать длину списка `items`
+          type: integer
+        url:
+          description: Ссылка на рекомендации в Сетке
+          nullable: true
+          type: string
+      required:
+        - total
+        - items
+      title: Подробные рекомендации коллег из Сетки
+      type: object
+    ResumeObjectsSetkaRecommendation:
+      allOf:
+        - $ref: '#/components/schemas/ResumeObjectsSetkaRecommendationAuthor'
+        - properties:
+            companies:
+              description: 'Компании, в которых коллеги работали вместе'
+              items:
+                properties:
+                  employer_id:
+                    description: Идентификатор работодателя на hh.ru
+                    nullable: true
+                    type: string
+                  logo_url:
+                    description: Ссылка на логотип компании
+                    nullable: true
+                    type: string
+                  name:
+                    description: Название компании
+                    type: string
+                title: Компания
+                type: object
+              type: array
+            created_at:
+              description: Дата и время рекомендации в формате ISO 8601
+              type: string
+            position:
+              description: Должность автора
+              nullable: true
+              type: string
+            role:
+              description: Кем автор приходится соискателю
+              nullable: true
+              type: string
+            text:
+              description: Текст рекомендации
+              nullable: true
+              type: string
+            url:
+              description: Ссылка на профиль автора в Сетке
+              nullable: true
+              type: string
+          type: object
+      title: Рекомендация коллеги из Сетки
     ResumeResumeForEmployer:
       allOf:
         - $ref: '#/components/schemas/ResumeResumeFull'
@@ -14233,6 +14375,9 @@ components:
     ResumesSearchForResumesItem:
       anyOf:
         - $ref: '#/components/schemas/ResumesSearchForEmployerAndApplicant'
+      properties:
+        setka_recommendations:
+          $ref: '#/components/schemas/ResumeObjectsSetkaRecommendations'
       title: Найденное резюме
       type: object
     ResumesSearchForEmployerAndApplicant:
@@ -23624,6 +23769,14 @@ paths:
           required: false
           schema:
             type: boolean
+        - name: with_setka_recommendations
+          in: query
+          description: |
+            Добавить в резюме подробные рекомендации коллег из Сетки.
+            Только для работодателей на hh.ru. При `false` рекомендации не запрашиваются. Если данные недоступны, поле `setka_recommendations` отсутствует
+          schema:
+            type: boolean
+            default: false
         - name: with_job_search_status
           in: query
           description: |
@@ -24031,6 +24184,14 @@ paths:
             По умолчанию равен `all_time`
           schema:
             type: string
+        - name: with_setka_recommendations
+          in: query
+          description: |
+            Добавить в найденные резюме краткий список рекомендаций коллег из Сетки.
+            Только для работодателей на hh.ru. При `false` рекомендации не запрашиваются. Если данные недоступны, поле `setka_recommendations` отсутствует
+          schema:
+            type: boolean
+            default: false
         - name: with_job_search_status
           in: query
           description: |
@@ -24710,6 +24871,14 @@ paths:
 
         > Коллекция `phone_calls` принимает только параметры `vacancy_id`, `order_by`, `page` и `per_page`
       parameters:
+        - name: with_setka_recommendations
+          in: query
+          description: |
+            Добавить в резюме краткий список рекомендаций коллег из Сетки. Доступно только для коллекции `response`.
+            Только для работодателей на hh.ru. При `false` рекомендации не запрашиваются. Если данные недоступны, поле `setka_recommendations` отсутствует
+          schema:
+            type: boolean
+            default: false
         - name: vacancy_id
           in: query
           description: Идентификатор вакансии
@@ -26419,11 +26588,23 @@ paths:
         - name: vacancy_id
           in: query
           description: |
-            Идентификаторы вакансий. Можно передавать несколько значений:
+            Идентификаторы вакансий. Можно передать до 100 значений:
             `?vacancy_id=1&vacancy_id=2`. Значение должно быть положительным целым числом
           required: false
           schema:
             type: array
+            maxItems: 100
+            items:
+              type: string
+        - name: employer_manager_id
+          in: query
+          description: |
+            Идентификаторы менеджеров работодателя. Можно передать до 100 значений:
+            `?employer_manager_id=1&employer_manager_id=2`. Значение должно быть положительным целым числом
+          required: false
+          schema:
+            type: array
+            maxItems: 100
             items:
               type: string
         - name: date_from

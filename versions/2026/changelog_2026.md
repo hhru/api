@@ -1,6 +1,18 @@
 # Обновления API
 
 <details>
+<summary><strong>1.63.0 (2026-12-18)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /calls/history` | Да ⚠️ | • добавлены параметры: employer_manager_id <br>изменены параметры: vacancy_id<br>• изменены поля ответа: errors<br>• изменены поля ответа: reason, value |
+| `GET /negotiations/response` | Нет | • добавлены параметры: with_setka_recommendations<br>• изменены поля ответа: items |
+| `GET /resumes` | Нет | • добавлены параметры: with_setka_recommendations<br>• изменены поля ответа: items<br>• добавлены поля ответа: setka_recommendations |
+| `GET /resumes/{resume_id}` | Нет | • добавлены параметры: with_setka_recommendations<br>• добавлены поля ответа: setka_recommendations |
+
+</details>
+
+<details>
 <summary><strong>1.62.0 (2026-12-17)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |
