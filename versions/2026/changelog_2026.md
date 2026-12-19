@@ -1,6 +1,22 @@
 # Обновления API
 
 <details>
+<summary><strong>1.64.0 (2026-12-19)</strong></summary>
+
+| Эндпоинт | Breaking | Пояснение |
+| --- | --- | --- |
+| `GET /employers/{employer_id}/vacancies/active` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: employer<br>• изменены поля ответа: employer_rating<br>• изменены поля ответа: reviews_count |
+| `GET /employers/{employer_id}/vacancies/archived` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: employer<br>• изменены поля ответа: employer_rating<br>• изменены поля ответа: reviews_count |
+| `GET /employers/{employer_id}/vacancies/hidden` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: employer<br>• изменены поля ответа: employer_rating<br>• изменены поля ответа: reviews_count |
+| `GET /negotiations/{id}` | Да ⚠️ | • изменены поля ответа: vacancy<br>• изменены поля ответа: employer<br>• изменены поля ответа: employer_rating<br>• изменены поля ответа: reviews_count |
+| `GET /vacancies` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: employer<br>• изменены поля ответа: employer_rating<br>• изменены поля ответа: reviews_count |
+| `GET /vacancies/{vacancy_id}` | Да ⚠️ | • изменены поля ответа: employer<br>• изменены поля ответа: employer_rating<br>• изменены поля ответа: reviews_count |
+| `GET /vacancies/{vacancy_id}/related_vacancies` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: employer<br>• изменены поля ответа: employer_rating<br>• изменены поля ответа: reviews_count |
+| `GET /vacancies/{vacancy_id}/similar_vacancies` | Да ⚠️ | • изменены поля ответа: items<br>• изменены поля ответа: employer<br>• изменены поля ответа: employer_rating<br>• изменены поля ответа: reviews_count |
+
+</details>
+
+<details>
 <summary><strong>1.63.0 (2026-12-18)</strong></summary>
 
 | Эндпоинт | Breaking | Пояснение |

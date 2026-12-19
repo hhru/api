@@ -12919,6 +12919,7 @@ components:
         reviews_count:
           description: Количество отзывов
           example: 700
+          type: integer
         total_rating:
           description: Сводный рейтинг компании
           example: '4.3'
